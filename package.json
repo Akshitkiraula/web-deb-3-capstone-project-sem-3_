@@ -1,0 +1,14 @@
+{
+  "name": "nexus-mart-capstone-root",
+  "version": "1.0.0",
+  "description": "Nexus Mart - MERN Stack Capstone Project Root Launcher",
+  "scripts": {
+    "server": "cd server && node src/server.js",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,magenta\" \"npm run server\" \"npm run client\"",
+    "seed": "cd server && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
