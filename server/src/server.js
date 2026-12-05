@@ -26,6 +26,15 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+let dbReadyPromise = null;
+app.use(async (req, res, next) => {
+  if (!dbReadyPromise) {
+    dbReadyPromise = connectDB();
+  }
+  await dbReadyPromise;
+  next();
+});
+
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 const sendStatusResponse = (req, res, heading, payload) => {
@@ -95,7 +104,8 @@ const PORT = process.env.PORT || 5000;
 
 // Connect to Database & start server
 const startServer = async () => {
-  await connectDB();
+  dbReadyPromise = connectDB();
+  await dbReadyPromise;
   app.listen(PORT, () => {
     console.log(`\n======================================================`);
     console.log(`🚀 Nexus Mart Server running in ${process.env.NODE_ENV || 'development'} mode`);
@@ -107,6 +117,8 @@ const startServer = async () => {
   });
 };
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
 
 export default app;

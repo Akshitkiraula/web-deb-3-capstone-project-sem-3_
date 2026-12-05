@@ -8,6 +8,11 @@ import { initialUsers, initialProducts, initialCategories, initialOrders } from 
 let isMongooseConnected = false;
 
 export const connectDB = async () => {
+  if (process.env.VERCEL && !process.env.MONGO_URI) {
+    isMongooseConnected = false;
+    return;
+  }
+
   const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/nexus_ecommerce';
   
   try {
