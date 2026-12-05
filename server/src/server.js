@@ -28,9 +28,33 @@ if (process.env.NODE_ENV !== 'test') {
 
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
+const sendStatusResponse = (req, res, heading, payload) => {
+  if (req.headers.accept && req.headers.accept.includes('text/html')) {
+    const frontendUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    return res.send(`<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>${heading}</title></head>
+<body style="font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:2rem;line-height:1.6">
+  <h1 style="color:#38bdf8;margin-top:0">${heading}</h1>
+  <p><strong>Status:</strong> <span style="color:#34d399">${payload.status}</span> | <strong>Database:</strong> ${payload.database}</p>
+  <pre style="background:#1e293b;padding:1rem;border-radius:8px;overflow:auto">${JSON.stringify(payload, null, 2)}</pre>
+  <ul>
+    <li><a style="color:#7dd3fc" href="/">API Root (/)</a></li>
+    <li><a style="color:#7dd3fc" href="/api/health">/api/health</a></li>
+    <li><a style="color:#7dd3fc" href="/api/products">/api/products</a></li>
+    <li><a style="color:#7dd3fc" href="/api/products/categories/all">/api/products/categories/all</a></li>
+    <li>Frontend App: <a style="color:#7dd3fc" href="${frontendUrl}">${frontendUrl}</a></li>
+  </ul>
+</body>
+</html>`);
+  }
+
+  return res.json(payload);
+};
+
 // Root route
 app.get('/', (req, res) => {
-  const payload = {
+  sendStatusResponse(req, res, 'Nexus Mart - Backend REST API (ONLINE)', {
     status: 'ONLINE',
     project: 'Nexus Mart - MERN Capstone E-Commerce Platform',
     version: '1.0.0',
@@ -43,31 +67,12 @@ app.get('/', (req, res) => {
       admin: '/api/admin'
     },
     frontend: process.env.CLIENT_URL || 'http://localhost:5173'
-  };
-
-  if (req.headers.accept && req.headers.accept.includes('text/html')) {
-    return res.send(`<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Nexus Mart Backend API</title></head>
-<body style="font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:2rem;line-height:1.6">
-  <h1 style="color:#38bdf8;margin-top:0">Nexus Mart - Backend REST API (ONLINE)</h1>
-  <p><strong>Database:</strong> ${payload.database}</p>
-  <ul>
-    <li><a style="color:#7dd3fc" href="/api/health">/api/health</a></li>
-    <li><a style="color:#7dd3fc" href="/api/products">/api/products</a></li>
-    <li><a style="color:#7dd3fc" href="/api/products/categories/all">/api/products/categories/all</a></li>
-    <li>Frontend App: <a style="color:#7dd3fc" href="${payload.frontend}">${payload.frontend}</a></li>
-  </ul>
-</body>
-</html>`);
-  }
-
-  res.json(payload);
+  });
 });
 
 // Health check & Capstone metadata route
 app.get('/api/health', (req, res) => {
-  res.json({
+  sendStatusResponse(req, res, 'Nexus Mart - API Health Check (ONLINE)', {
     status: 'ONLINE',
     project: 'Nexus Mart - MERN Capstone E-Commerce Platform',
     version: '1.0.0',
