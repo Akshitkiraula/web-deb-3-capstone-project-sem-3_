@@ -26,6 +26,24 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ONLINE',
+    project: 'Nexus Mart - MERN Capstone E-Commerce Platform',
+    version: '1.0.0',
+    database: getDbStatus() ? 'MongoDB Connected' : 'Resilient In-Memory Mode (Active)',
+    endpoints: {
+      health: '/api/health',
+      products: '/api/products',
+      auth: '/api/auth',
+      orders: '/api/orders',
+      admin: '/api/admin'
+    },
+    frontend: process.env.CLIENT_URL || 'http://localhost:5173'
+  });
+});
+
 // Health check & Capstone metadata route
 app.get('/api/health', (req, res) => {
   res.json({

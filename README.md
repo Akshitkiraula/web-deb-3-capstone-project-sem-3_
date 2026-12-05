@@ -32,9 +32,8 @@
    ```bash
    npm run dev
    ```
-   *(Or on Windows, simply double-click `start.bat`)*
 
-Both services will spin up concurrently:
+Both services will spin up concurrently (these `localhost` links work locally only while the server is running):
 - **Frontend App:** [http://localhost:5173](http://localhost:5173)
 - **Backend REST API:** [http://localhost:5000](http://localhost:5000)
 - **API Health Check:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
