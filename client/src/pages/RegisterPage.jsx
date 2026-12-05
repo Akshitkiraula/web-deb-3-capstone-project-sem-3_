@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Lock, Mail, User, ArrowRight, AlertCircle, Shield } from 'lucide-react';
+import { Lock, Mail, User, ArrowRight, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const RegisterPage = () => {
@@ -39,36 +39,56 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="container animate-fade-in" style={{ padding: '60px 24px', display: 'flex', justifyContent: 'center' }}>
-      <div className="glass-card" style={{ width: '100%', maxWidth: '460px', padding: '40px', borderRadius: 'var(--radius-lg)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 14px',
-              fontSize: '22px'
-            }}
+    <div className="container animate-fade-in" style={{ padding: '64px 24px', display: 'flex', justifyContent: 'center' }}>
+      <div
+        className="surface-card"
+        style={{
+          width: '100%',
+          maxWidth: '440px',
+          padding: '36px 32px',
+          border: '1px solid var(--border-strong)',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.65), 0 0 42px rgba(34, 211, 238, 0.08)'
+        }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+          <svg
+            width="38"
+            height="38"
+            viewBox="0 0 32 32"
+            fill="none"
+            style={{ margin: '0 auto 14px', display: 'block' }}
+            aria-hidden="true"
           >
-            ⚡
+            <rect width="32" height="32" rx="7" fill="#11131B" stroke="rgba(255,255,255,0.2)" strokeWidth="1.2" />
+            <rect x="7" y="7" width="7.5" height="18" fill="#F4F6FA" />
+            <rect x="17.5" y="7" width="7.5" height="7.5" fill="#FF5C28" />
+            <rect x="17.5" y="17.5" width="7.5" height="7.5" fill="#22D3EE" />
+          </svg>
+          <div className="section-kicker" style={{ marginBottom: '8px' }}>
+            NEW REGISTRATION
           </div>
-          <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Create an Account</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
-            Join Nexus Mart for premium hardware shopping & tracking.
+          <h1 style={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '-0.025em' }}>
+            Create an Account
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '4px' }}>
+            Save hardware configurations, track shipments, and manage invoices.
           </p>
         </div>
 
         {error && (
           <div
             className="badge badge-danger"
-            style={{ width: '100%', padding: '10px 14px', marginBottom: '20px', borderRadius: '8px', textTransform: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+            style={{
+              width: '100%',
+              padding: '10px 12px',
+              marginBottom: '18px',
+              textTransform: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
           >
-            <AlertCircle size={16} /> {error}
+            <AlertCircle size={15} /> {error}
           </div>
         )}
 
@@ -76,7 +96,16 @@ const RegisterPage = () => {
           <div className="form-group">
             <label className="form-label">Full Name</label>
             <div style={{ position: 'relative' }}>
-              <User size={16} style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-muted)' }} />
+              <User
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'var(--text-muted)'
+                }}
+              />
               <input
                 type="text"
                 required
@@ -84,7 +113,7 @@ const RegisterPage = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '36px' }}
               />
             </div>
           </div>
@@ -92,7 +121,16 @@ const RegisterPage = () => {
           <div className="form-group">
             <label className="form-label">Email Address</label>
             <div style={{ position: 'relative' }}>
-              <Mail size={16} style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-muted)' }} />
+              <Mail
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'var(--text-muted)'
+                }}
+              />
               <input
                 type="email"
                 required
@@ -100,15 +138,24 @@ const RegisterPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '36px' }}
               />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Password (Min 6 chars)</label>
+            <label className="form-label">Password (Min 6 characters)</label>
             <div style={{ position: 'relative' }}>
-              <Lock size={16} style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-muted)' }} />
+              <Lock
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'var(--text-muted)'
+                }}
+              />
               <input
                 type="password"
                 required
@@ -116,27 +163,25 @@ const RegisterPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '36px' }}
               />
             </div>
           </div>
 
-          {/* Account Role Selector */}
           <div className="form-group">
-            <label className="form-label">Account Role (Capstone Permission Testing)</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '6px' }}>
+            <label className="form-label">Account Type</label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '4px' }}>
               <button
                 type="button"
                 onClick={() => setRole('customer')}
                 style={{
-                  padding: '10px',
-                  borderRadius: '6px',
-                  border: role === 'customer' ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                  background: role === 'customer' ? 'rgba(99,102,241,0.2)' : 'rgba(255,255,255,0.03)',
-                  color: role === 'customer' ? '#a5b4fc' : 'var(--text-secondary)',
+                  padding: '9px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: role === 'customer' ? '1.5px solid var(--accent-signal)' : '1px solid var(--border-subtle)',
+                  background: role === 'customer' ? 'var(--accent-signal-soft)' : 'var(--bg-secondary)',
+                  color: role === 'customer' ? 'var(--text-primary)' : 'var(--text-secondary)',
                   fontWeight: 600,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  fontSize: '0.84rem'
                 }}
               >
                 Customer
@@ -145,17 +190,16 @@ const RegisterPage = () => {
                 type="button"
                 onClick={() => setRole('admin')}
                 style={{
-                  padding: '10px',
-                  borderRadius: '6px',
-                  border: role === 'admin' ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                  background: role === 'admin' ? 'rgba(99,102,241,0.2)' : 'rgba(255,255,255,0.03)',
-                  color: role === 'admin' ? '#a5b4fc' : 'var(--text-secondary)',
+                  padding: '9px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: role === 'admin' ? '1.5px solid var(--accent-signal)' : '1px solid var(--border-subtle)',
+                  background: role === 'admin' ? 'var(--accent-signal-soft)' : 'var(--bg-secondary)',
+                  color: role === 'admin' ? 'var(--text-primary)' : 'var(--text-secondary)',
                   fontWeight: 600,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  fontSize: '0.84rem'
                 }}
               >
-                Admin
+                Store Admin
               </button>
             </div>
           </div>
@@ -163,16 +207,19 @@ const RegisterPage = () => {
           <button
             type="submit"
             className="btn btn-primary btn-lg"
-            style={{ width: '100%', marginTop: '10px', marginBottom: '20px' }}
+            style={{ width: '100%', marginTop: '8px', marginBottom: '20px' }}
             disabled={loading}
           >
-            {loading ? 'Registering Account...' : 'Create Account'} <ArrowRight size={18} />
+            {loading ? 'Creating Account...' : 'Create Account'} <ArrowRight size={17} />
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-          Already registered?{' '}
-          <Link to={`/login${redirect ? `?redirect=${redirect}` : ''}`} style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+        <div style={{ textAlign: 'center', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+          Already have an account?{' '}
+          <Link
+            to={`/login${redirect ? `?redirect=${redirect}` : ''}`}
+            style={{ color: 'var(--accent-signal)', fontWeight: 600 }}
+          >
             Sign in
           </Link>
         </div>

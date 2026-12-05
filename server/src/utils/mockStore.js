@@ -423,7 +423,7 @@ export const initialProducts = [
     brand: 'Lumio',
     stock: 35,
     images: [
-      'https://images.unsplash.com/photo-1609592424369-0268ec3540eb?auto=format&fit=crop&w=800&q=80'
+      'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80'
     ],
     featured: false,
     rating: 4.9,

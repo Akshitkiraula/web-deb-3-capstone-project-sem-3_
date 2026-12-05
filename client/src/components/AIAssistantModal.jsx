@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Sparkles, X, Send, Bot, User, ShoppingBag, ArrowRight } from 'lucide-react';
+import { MessageSquare, X, Send, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 
 const AIAssistantModal = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,13 +10,13 @@ const AIAssistantModal = () => {
 
   const [messages, setMessages] = useState([
     {
-      sender: 'ai',
-      text: "Hello! I am your **Nexus AI Hardware Advisor** ⚡. Ask me for recommendations, specs comparison, or active promo codes!",
+      sender: 'desk',
+      text: 'Welcome to the Nexus Hardware Desk. Ask for gear recommendations, spec comparisons, or active storewide promo codes.',
       suggestions: [
-        'Best headphones for coding?',
+        'Best headphones for deep work',
         'Gaming setup under ₹10,000',
-        'Flagship creator workstation laptop',
-        'Active discount coupons'
+        'Creator workstation laptop',
+        'Current promo codes'
       ]
     }
   ]);
@@ -25,20 +25,18 @@ const AIAssistantModal = () => {
     const query = (userText || input).trim();
     if (!query) return;
 
-    // Add user message
     const newMessages = [...messages, { sender: 'user', text: query }];
     setMessages(newMessages);
     setInput('');
 
-    // Generate intelligent AI response based on hardware knowledge base
     setTimeout(() => {
-      let aiReply = {};
+      let reply = {};
       const q = query.toLowerCase();
 
-      if (q.includes('headphone') || q.includes('audio') || q.includes('music') || q.includes('anc') || q.includes('coding')) {
-        aiReply = {
-          sender: 'ai',
-          text: "For intense focus and studio acoustic clarity, I strongly recommend the **AeroPulse Wireless Studio Pro** (₹18,999). It features 45mm custom Neodymium drivers, 45-hour battery life, and high-res Active Noise Cancellation that blocks ambient distractions.",
+      if (q.includes('headphone') || q.includes('audio') || q.includes('music') || q.includes('anc') || q.includes('work') || q.includes('coding')) {
+        reply = {
+          sender: 'desk',
+          text: 'For quiet studio focus, we recommend the AeroPulse Wireless Studio Pro (₹18,999). It pairs 45mm Neodymium drivers with 45-hour ANC battery life and lossless USB-C playback.',
           product: {
             _id: '6601b1b2c3d4e5f6a7b8c901',
             name: 'AeroPulse Wireless Studio Pro',
@@ -48,9 +46,9 @@ const AIAssistantModal = () => {
           }
         };
       } else if (q.includes('gaming') || q.includes('mouse') || q.includes('10000') || q.includes('10,000') || q.includes('budget')) {
-        aiReply = {
-          sender: 'ai',
-          text: "For high-performance esports under ₹10,000, check out the **Phantom Wireless Gaming Mouse 8K** (₹6,999) featuring a featherweight 49g chassis and 8000Hz polling rate, or the **Vortex Mechanical RGB Keyboard** (₹9,499) with gasket mounting!",
+        reply = {
+          sender: 'desk',
+          text: 'Under ₹10,000, the Phantom Wireless Gaming Mouse 8K (₹6,999, 49g shell, 8000Hz polling) and Vortex Mechanical Keyboard RGB (₹9,499, gasket mount) are our highest-rated picks.',
           product: {
             _id: '6601b1b2c3d4e5f6a7b8c906',
             name: 'Phantom Wireless Gaming Mouse 8K',
@@ -60,9 +58,9 @@ const AIAssistantModal = () => {
           }
         };
       } else if (q.includes('laptop') || q.includes('workstation') || q.includes('creator') || q.includes('video')) {
-        aiReply = {
-          sender: 'ai',
-          text: "Our highest-rated beast is the **CyberBook Pro 16 M-Edition** (₹1,49,999). Armed with a 16-Core Quantum Silicon CPU, 32GB LPDDR5X RAM, and a 120Hz Mini-LED Liquid Retina XDR screen, it handles 8K video timelines and compiler builds effortlessly.",
+        reply = {
+          sender: 'desk',
+          text: 'The CyberBook Pro 16 M-Edition (₹1,49,999) features a 16-core processor, 32GB LPDDR5X memory, 1TB Gen4 SSD, and a 120Hz Mini-LED display built for heavy compiles and 4K/8K timelines.',
           product: {
             _id: '6601b1b2c3d4e5f6a7b8c903',
             name: 'CyberBook Pro 16 M-Edition',
@@ -71,15 +69,15 @@ const AIAssistantModal = () => {
             category: 'Laptops & Workstations'
           }
         };
-      } else if (q.includes('coupon') || q.includes('discount') || q.includes('promo') || q.includes('offer')) {
-        aiReply = {
-          sender: 'ai',
-          text: "🎉 Here are today's verified storewide promo coupons:\n\n• **CAPSTONE20** — 20% Instant Discount on all orders!\n• **NEXUS10** — 10% Storewide Welcome Voucher\n• **STUDENT500** — Flat ₹500 Student Hardware Grant\n\nApply any of these on the Cart or Checkout screen to save immediately!"
+      } else if (q.includes('coupon') || q.includes('discount') || q.includes('promo') || q.includes('code') || q.includes('offer')) {
+        reply = {
+          sender: 'desk',
+          text: 'Active checkout promo codes:\n• CAPSTONE20 — 20% off storewide\n• NEXUS10 — 10% welcome discount\n• STUDENT500 — Flat ₹500 off\n\nApply any code in your Shopping Bag before checkout.'
         };
       } else if (q.includes('watch') || q.includes('titanium') || q.includes('fitness')) {
-        aiReply = {
-          sender: 'ai',
-          text: "The **OmniWatch Ultra Titanium X** (₹32,999) is constructed from Grade 5 aerospace titanium with dual-band GPS, 2000-nit AMOLED screen and 100m water resistance.",
+        reply = {
+          sender: 'desk',
+          text: 'The OmniWatch Ultra Titanium X (₹32,999) uses Grade 5 titanium, sapphire glass AMOLED, dual-band GPS, and up to 7 days of battery life.',
           product: {
             _id: '6601b1b2c3d4e5f6a7b8c902',
             name: 'OmniWatch Ultra Titanium X',
@@ -89,112 +87,113 @@ const AIAssistantModal = () => {
           }
         };
       } else {
-        aiReply = {
-          sender: 'ai',
-          text: `I found several matching hardware items for "${query}". You can browse our dedicated catalog filtered by category, or try asking about audio, gaming mice, monitors, or student discount codes!`,
-          suggestions: [
-            'Best headphones for coding?',
-            'Active discount coupons',
-            'Gaming setup under ₹10,000'
-          ]
+        reply = {
+          sender: 'desk',
+          text: `We carry hardware across audio, wearables, laptops, and gaming peripherals. Ask about a specific category or active promo codes to get a direct recommendation.`,
+          suggestions: ['Best headphones for deep work', 'Current promo codes', 'Gaming setup under ₹10,000']
         };
       }
 
-      setMessages((prev) => [...prev, aiReply]);
-    }, 400);
+      setMessages((prev) => [...prev, reply]);
+    }, 300);
   };
 
   return (
-    <>
-      {/* Floating Trigger Button */}
+    <div className="no-print">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        className="ai-desk-trigger"
+        title="Hardware Desk Assistant"
+        aria-label="Open Hardware Desk Assistant"
         style={{
           position: 'fixed',
-          bottom: '24px',
-          right: '24px',
+          bottom: '16px',
+          right: '16px',
           zIndex: 999,
+          width: '44px',
+          height: '44px',
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
-          padding: '14px 22px',
-          borderRadius: '999px',
-          background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)',
-          color: '#ffffff',
-          fontWeight: 800,
-          fontSize: '0.95rem',
-          border: '1px solid rgba(255, 255, 255, 0.25)',
-          boxShadow: '0 10px 30px rgba(99, 102, 241, 0.5), 0 0 20px rgba(236, 72, 153, 0.3)',
-          cursor: 'pointer',
-          transition: 'transform 0.2s ease'
+          justifyContent: 'center',
+          borderRadius: '50%',
+          background: 'rgba(17, 19, 27, 0.94)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+          color: 'var(--text-primary)',
+          border: '1px solid var(--border-strong)',
+          boxShadow: 'var(--sheen-top), var(--shadow-lg)'
         }}
-        onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-        onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
       >
-        <Sparkles size={20} />
-        <span>Nexus AI Copilot</span>
-        {messages.length > 1 && (
-          <span style={{ background: '#fff', color: '#6366f1', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem' }}>
-            {messages.length - 1}
-          </span>
-        )}
+        <span
+          className="pulse-dot"
+          style={{
+            position: 'absolute',
+            top: '7px',
+            right: '7px',
+            width: '7px',
+            height: '7px',
+            borderRadius: '50%',
+            background: 'var(--accent-signal)',
+            boxShadow: '0 0 8px var(--accent-signal)'
+          }}
+        />
+        <MessageSquare size={17} color="var(--accent-cyan)" />
       </button>
 
-      {/* Chat Window Modal */}
       {isOpen && (
         <div
-          className="glass-card"
+          className="modal-panel animate-fade-in"
           style={{
             position: 'fixed',
-            bottom: '90px',
-            right: '24px',
-            width: '380px',
+            bottom: '76px',
+            right: '20px',
+            width: '360px',
             maxWidth: 'calc(100vw - 32px)',
-            height: '520px',
+            height: '490px',
+            maxHeight: 'calc(100vh - 110px)',
             zIndex: 1000,
             display: 'flex',
             flexDirection: 'column',
-            borderRadius: '20px',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.7), 0 0 35px rgba(99, 102, 241, 0.3)',
-            border: '1px solid rgba(99, 102, 241, 0.4)',
-            overflow: 'hidden',
-            background: 'rgba(10, 13, 20, 0.95)',
-            backdropFilter: 'blur(20px)'
+            overflow: 'hidden'
           }}
         >
-          {/* Header */}
           <div
             style={{
-              padding: '16px 20px',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(236, 72, 153, 0.2) 100%)',
+              padding: '14px 18px',
+              background: 'var(--bg-secondary)',
               borderBottom: '1px solid var(--border-subtle)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-                <Bot size={18} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#f8fafc' }}>Nexus AI Advisor</div>
-                <div style={{ fontSize: '0.7rem', color: '#34d399', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#34d399', display: 'inline-block' }}></span> Online & Ready
-                </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Hardware Specialist Desk</div>
+              <div className="mono" style={{ fontSize: '0.68rem', color: '#34d399', marginTop: '2px' }}>
+                ● ONLINE · PRODUCT &amp; ORDER HELP
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+              style={{ color: 'var(--text-muted)', padding: '4px' }}
+              aria-label="Close help drawer"
             >
-              <X size={18} />
+              <X size={17} />
             </button>
           </div>
 
-          {/* Messages Body */}
-          <div style={{ flex: 1, padding: '16px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div
+            style={{
+              flex: 1,
+              padding: '16px',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              background: 'var(--bg-primary)'
+            }}
+          >
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -206,12 +205,12 @@ const AIAssistantModal = () => {
               >
                 <div
                   style={{
-                    maxWidth: '85%',
-                    padding: '12px 14px',
-                    borderRadius: m.sender === 'user' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
-                    background: m.sender === 'user' ? 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)' : 'rgba(255, 255, 255, 0.06)',
-                    color: '#f8fafc',
-                    fontSize: '0.88rem',
+                    maxWidth: '88%',
+                    padding: '10px 13px',
+                    borderRadius: m.sender === 'user' ? '10px 10px 2px 10px' : '10px 10px 10px 2px',
+                    background: m.sender === 'user' ? 'var(--accent-signal)' : 'var(--bg-surface)',
+                    color: m.sender === 'user' ? '#ffffff' : 'var(--text-primary)',
+                    fontSize: '0.84rem',
                     lineHeight: 1.5,
                     border: m.sender === 'user' ? 'none' : '1px solid var(--border-subtle)',
                     whiteSpace: 'pre-line'
@@ -220,55 +219,68 @@ const AIAssistantModal = () => {
                   {m.text}
                 </div>
 
-                {/* Recommended Product Card Inside Chat */}
                 {m.product && (
                   <div
                     style={{
                       width: '100%',
                       marginTop: '8px',
                       padding: '10px',
-                      background: 'rgba(99, 102, 241, 0.1)',
-                      border: '1px solid rgba(99, 102, 241, 0.3)',
-                      borderRadius: '10px',
+                      background: 'var(--bg-surface)',
+                      border: '1px solid var(--border-strong)',
+                      borderRadius: 'var(--radius-sm)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '10px'
                     }}
                   >
-                    <img src={m.product.image} alt="" style={{ width: '48px', height: '48px', borderRadius: '6px', objectFit: 'cover' }} />
+                    <img
+                      src={m.product.image || HARDWARE_FALLBACK_IMAGE}
+                      alt={m.product.name}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                      }}
+                      style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-xs)', objectFit: 'cover' }}
+                    />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div
+                        style={{
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis'
+                        }}
+                      >
                         {m.product.name}
                       </div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#34d399' }}>
+                      <div className="mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent-cyan)' }}>
                         ₹{m.product.price.toLocaleString('en-IN')}
                       </div>
                     </div>
                     <button
                       onClick={() => addToCart(m.product, 1)}
                       className="btn btn-primary btn-sm"
-                      style={{ fontSize: '0.75rem', padding: '6px 10px' }}
+                      style={{ padding: '6px 10px', fontSize: '0.75rem' }}
                     >
                       <ShoppingBag size={12} /> Add
                     </button>
                   </div>
                 )}
 
-                {/* Suggestions Pills */}
                 {m.suggestions && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '10px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                     {m.suggestions.map((sug, sIdx) => (
                       <button
                         key={sIdx}
                         onClick={() => handleSend(sug)}
                         style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.74rem',
                           padding: '5px 10px',
-                          borderRadius: '999px',
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(255, 255, 255, 0.12)',
-                          color: '#a5b4fc',
-                          cursor: 'pointer'
+                          borderRadius: 'var(--radius-full)',
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--border-strong)',
+                          color: 'var(--text-secondary)'
                         }}
                       >
                         {sug}
@@ -280,56 +292,34 @@ const AIAssistantModal = () => {
             ))}
           </div>
 
-          {/* Input Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
             style={{
-              padding: '12px',
+              padding: '10px 12px',
               borderTop: '1px solid var(--border-subtle)',
               display: 'flex',
               gap: '8px',
-              background: 'rgba(0,0,0,0.3)'
+              background: 'var(--bg-secondary)'
             }}
           >
             <input
               type="text"
-              placeholder="Ask about specs, gaming, or deals..."
+              placeholder="Ask about specs or promo codes..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              style={{
-                flex: 1,
-                padding: '9px 12px',
-                borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid var(--border-subtle)',
-                color: '#fff',
-                fontSize: '0.85rem'
-              }}
+              className="form-input"
+              style={{ padding: '8px 12px', fontSize: '0.84rem' }}
             />
-            <button
-              type="submit"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '8px',
-                background: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)',
-                color: '#fff',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer'
-              }}
-            >
-              <Send size={15} />
+            <button type="submit" className="btn btn-primary btn-sm" style={{ padding: '0 12px' }} aria-label="Send">
+              <Send size={14} />
             </button>
           </form>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

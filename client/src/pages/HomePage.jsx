@@ -2,22 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Sparkles,
-  Zap,
-  Shield,
-  Flame,
+  SlidersHorizontal,
   Laptop,
   Headphones,
   Watch,
-  Gamepad2,
-  Clock,
-  Tag,
-  ShieldCheck,
-  Star
+  Gamepad2
 } from 'lucide-react';
 import api from '../services/api';
 import ProductCard from '../components/ProductCard';
 import HardwareConfiguratorModal from '../components/HardwareConfiguratorModal';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 
 const HomePage = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -25,7 +19,6 @@ const HomePage = () => {
   const [loading, setLoading] = useState(true);
   const [showConfigurator, setShowConfigurator] = useState(false);
 
-  // Dynamic Flash Sale Countdown
   const [timeLeft, setTimeLeft] = useState({ hours: 5, minutes: 24, seconds: 38 });
 
   useEffect(() => {
@@ -59,155 +52,285 @@ const HomePage = () => {
   }, []);
 
   const getCatIcon = (catName) => {
-    if (catName.includes('Audio') || catName.includes('Electronics')) return <Headphones size={24} color="#818cf8" />;
-    if (catName.includes('Wearables')) return <Watch size={24} color="#34d399" />;
-    if (catName.includes('Laptops')) return <Laptop size={24} color="#f472b6" />;
-    return <Gamepad2 size={24} color="#fbbf24" />;
+    if (catName.includes('Audio') || catName.includes('Electronics')) {
+      return <Headphones size={20} strokeWidth={1.8} />;
+    }
+    if (catName.includes('Wearables')) return <Watch size={20} strokeWidth={1.8} />;
+    if (catName.includes('Laptops')) return <Laptop size={20} strokeWidth={1.8} />;
+    return <Gamepad2 size={20} strokeWidth={1.8} />;
   };
 
   return (
     <div className="animate-fade-in">
-      {/* Top Flash Offer Announcement Ticker */}
-      <div
+      {/* Editorial Asymmetric Hero */}
+      <section
         style={{
-          background: 'linear-gradient(90deg, #4f46e5 0%, #ec4899 50%, #6366f1 100%)',
-          color: '#fff',
-          padding: '8px 16px',
-          textAlign: 'center',
-          fontSize: '0.85rem',
-          fontWeight: 700,
-          letterSpacing: '0.03em',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          gap: '12px'
+          padding: '52px 0 60px',
+          borderBottom: '1px solid var(--border-subtle)',
+          position: 'relative',
+          overflow: 'hidden'
         }}
       >
-        <span>⚡ CAPSTONE FLASH DEAL: Use promo code</span>
-        <span style={{ background: '#fff', color: '#4338ca', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 800 }}>
-          CAPSTONE20
-        </span>
-        <span>for 20% Instant Discount on all hardware!</span>
-      </div>
-
-      {/* Hero Section */}
-      <section style={{ padding: '60px 0 70px', position: 'relative', overflow: 'hidden' }}>
-        <div className="container">
-          <div
-            className="glass-card"
-            style={{
-              padding: '60px 48px',
-              borderRadius: 'var(--radius-lg)',
-              background: 'linear-gradient(135deg, rgba(20, 27, 44, 0.9) 0%, rgba(15, 23, 42, 0.8) 100%)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '40px',
-              alignItems: 'center'
-            }}
-          >
+        <div
+          style={{
+            position: 'absolute',
+            top: '-120px',
+            right: '6%',
+            width: '480px',
+            height: '480px',
+            background: 'radial-gradient(circle, rgba(255,92,40,0.16) 0%, rgba(34,211,238,0.06) 45%, transparent 72%)',
+            pointerEvents: 'none',
+            filter: 'blur(12px)'
+          }}
+        />
+        <div className="container" style={{ position: 'relative' }}>
+          <div className="hero-grid">
             <div>
-              <div
-                className="badge badge-primary"
-                style={{ marginBottom: '18px', padding: '6px 14px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-              >
-                <Sparkles size={14} /> PREMIUM TECH EXCLUSIVE • 2026 EDITION
+              <div className="section-kicker section-kicker-signal" style={{ marginBottom: '18px' }}>
+                <span
+                  className="pulse-dot"
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: 'var(--accent-signal)',
+                    boxShadow: '0 0 10px var(--accent-signal)'
+                  }}
+                />
+                2026 Studio Hardware Release
               </div>
 
               <h1
                 style={{
-                  fontSize: 'clamp(2.2rem, 5vw, 3.6rem)',
-                  fontWeight: 800,
-                  lineHeight: 1.15,
-                  letterSpacing: '-0.03em',
+                  fontSize: 'clamp(2.4rem, 4.9vw, 4rem)',
+                  fontWeight: 700,
+                  lineHeight: 1.05,
+                  letterSpacing: '-0.035em',
+                  color: 'var(--text-primary)',
                   marginBottom: '20px'
                 }}
               >
-                Next-Gen Tech, <br />
+                Precision hardware for{' '}
                 <span
                   style={{
-                    background: 'linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent'
+                    fontFamily: 'var(--font-serif)',
+                    fontStyle: 'italic',
+                    fontWeight: 400,
+                    fontSize: '1.08em',
+                    color: 'var(--accent-signal)'
                   }}
                 >
-                  Engineered to Inspire.
-                </span>
+                  focused
+                </span>{' '}
+                work &amp; sound.
               </h1>
 
-              <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '32px', maxWidth: '520px' }}>
-                Discover flagship headphones, titanium smartwatches, elite creator workstations and low-latency gaming hardware with seamless full-stack checkout.
+              <p
+                style={{
+                  fontSize: '1.02rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.65,
+                  marginBottom: '28px',
+                  maxWidth: '520px'
+                }}
+              >
+                Reference wireless headphones, titanium smartwatches, creator workstations, and low-latency peripherals stocked and calibrated in Bengaluru.
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <Link to="/shop" className="btn btn-primary btn-lg">
-                  Explore Catalog <ArrowRight size={18} />
+                  Browse Catalog <ArrowRight size={17} />
                 </Link>
                 <button
                   onClick={() => setShowConfigurator(true)}
                   className="btn btn-secondary btn-lg"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', border: '1px solid rgba(236,72,153,0.4)', color: '#f472b6' }}
                 >
-                  <Sparkles size={18} /> 30s Hardware Matcher
+                  <SlidersHorizontal size={16} color="var(--accent-cyan)" /> Setup Finder
                 </button>
-                <Link to="/admin" className="btn btn-secondary btn-lg">
-                  <Shield size={18} /> Admin Dashboard
-                </Link>
               </div>
 
-              {/* Live specs metrics */}
-              <div style={{ display: 'flex', gap: '28px', marginTop: '40px', paddingTop: '24px', borderTop: '1px solid var(--border-subtle)' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                  gap: '16px',
+                  marginTop: '38px',
+                  paddingTop: '24px',
+                  borderTop: '1px solid var(--border-subtle)',
+                  maxWidth: '520px'
+                }}
+              >
                 <div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f8fafc' }}>100%</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>MERN Stack Verified</div>
+                  <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    2-Year Warranty
+                  </div>
+                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    Direct brand cover
+                  </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f8fafc' }}>0ms</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Sandbox Checkout</div>
+                  <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    24h Dispatch
+                  </div>
+                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    Insured air freight
+                  </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f8fafc' }}>REST API</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>JWT + Mongoose</div>
+                  <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    GST Billing
+                  </div>
+                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    Instant tax invoice
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Hero Visual Mockup */}
-            <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+            {/* Flagship Obsidian Showcase Frame */}
+            <div
+              className="surface-card"
+              style={{
+                padding: '14px',
+                background: 'linear-gradient(160deg, rgba(31,36,51,0.92) 0%, rgba(17,19,27,0.98) 100%)',
+                border: '1px solid var(--border-strong)',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 92, 40, 0.1)'
+              }}
+            >
               <div
+                className="studio-vignette"
                 style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '460px',
-                  borderRadius: '24px',
+                  borderRadius: 'var(--radius-sm)',
                   overflow: 'hidden',
-                  boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                  backgroundColor: 'var(--bg-secondary)',
+                  height: '370px',
+                  position: 'relative',
+                  border: '1px solid var(--border-subtle)'
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
-                  alt="AeroPulse Studio Pro"
-                  style={{ width: '100%', height: '420px', objectFit: 'cover' }}
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                  alt="AeroPulse Wireless Studio Pro"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                  }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.92 }}
                 />
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: '20px',
-                    background: 'linear-gradient(to top, rgba(10,13,20,0.95) 0%, rgba(10,13,20,0) 100%)',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(9,10,14,0.35) 0%, transparent 45%, rgba(9,10,14,0.8) 100%)',
+                    pointerEvents: 'none'
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '14px',
+                    left: '14px',
+                    right: '14px',
                     display: 'flex',
                     justifyContent: 'space-between',
-                    alignItems: 'flex-end'
+                    alignItems: 'center',
+                    gap: '8px',
+                    flexWrap: 'wrap'
                   }}
                 >
-                  <div>
-                    <div style={{ fontSize: '0.8rem', color: '#a5b4fc', textTransform: 'uppercase', fontWeight: 700 }}>Featured Showcase</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff' }}>AeroPulse Studio Pro</div>
-                    <div style={{ fontSize: '1rem', color: '#10b981', fontWeight: 800 }}>₹18,999</div>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: '0.68rem',
+                      fontWeight: 600,
+                      padding: '4px 9px',
+                      borderRadius: 'var(--radius-xs)',
+                      background: 'rgba(9,10,14,0.82)',
+                      border: '1px solid var(--border-strong)',
+                      color: 'var(--accent-cyan)',
+                      letterSpacing: '0.08em'
+                    }}
+                  >
+                    01 // FLAGSHIP ACOUSTIC
+                  </span>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      padding: '4px 9px',
+                      borderRadius: 'var(--radius-xs)',
+                      background: 'rgba(9, 10, 14, 0.9)',
+                      backdropFilter: 'blur(8px)',
+                      border: '1px solid rgba(16, 185, 129, 0.5)',
+                      color: '#34d399',
+                      letterSpacing: '0.07em',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    ● IN STOCK
+                  </span>
+                </div>
+
+                {/* Floating Spec Pills */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '14px',
+                    left: '14px',
+                    right: '14px',
+                    display: 'flex',
+                    gap: '6px',
+                    flexWrap: 'wrap'
+                  }}
+                >
+                  {['45MM NEODYMIUM', '45H ANC', 'USB-C LOSSLESS'].map((spec) => (
+                    <span
+                      key={spec}
+                      className="pill-tag"
+                      style={{
+                        background: 'rgba(9, 10, 14, 0.78)',
+                        backdropFilter: 'blur(8px)',
+                        color: 'var(--text-primary)'
+                      }}
+                    >
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  padding: '16px 6px 4px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '12px',
+                  flexWrap: 'wrap'
+                }}
+              >
+                <div>
+                  <div
+                    className="mono"
+                    style={{
+                      fontSize: '0.68rem',
+                      color: 'var(--text-muted)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.07em'
+                    }}
+                  >
+                    Reference Studio Monitoring
                   </div>
+                  <div style={{ fontSize: '1.08rem', fontWeight: 700, marginTop: '2px' }}>
+                    AeroPulse Wireless Studio Pro
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="mono" style={{ fontSize: '1.12rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    ₹18,999
+                  </span>
                   <Link to="/product/6601b1b2c3d4e5f6a7b8c901" className="btn btn-primary btn-sm">
                     View <ArrowRight size={14} />
                   </Link>
@@ -218,34 +341,44 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Brand Partners Strip */}
-      <section style={{ padding: '0 0 50px' }}>
+      {/* Authorized Brands Bar */}
+      <section
+        style={{
+          padding: '20px 0',
+          borderBottom: '1px solid var(--border-subtle)',
+          background: 'var(--bg-secondary)'
+        }}
+      >
         <div className="container">
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: '24px',
-              flexWrap: 'wrap',
-              padding: '18px 30px',
-              borderRadius: 'var(--radius-md)',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)'
+              gap: '20px',
+              flexWrap: 'wrap'
             }}
           >
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
-              Authorized Brands:
+            <span
+              className="mono"
+              style={{
+                fontSize: '0.7rem',
+                color: 'var(--accent-cyan)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em'
+              }}
+            >
+              Authorized Partners //
             </span>
-            {['APPLE', 'SONY', 'RAZER', 'LOGITECH', 'ASUS ROG', 'CORSAIR', 'SENNHEISER'].map((brand, i) => (
+            {['APPLE', 'SONY', 'RAZER', 'LOGITECH', 'ASUS ROG', 'CORSAIR', 'SENNHEISER'].map((brand) => (
               <span
-                key={i}
+                key={brand}
+                className="mono"
                 style={{
-                  fontSize: '0.9rem',
-                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
                   color: 'var(--text-secondary)',
-                  letterSpacing: '0.06em',
-                  opacity: 0.75
+                  letterSpacing: '0.1em'
                 }}
               >
                 {brand}
@@ -255,125 +388,91 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Cyber Deal of the Day Banner with Live Countdown Timer */}
-      <section style={{ padding: '0 0 60px' }}>
+      {/* Categories Section */}
+      <section style={{ padding: '56px 0 36px' }}>
         <div className="container">
           <div
-            className="glass-card"
             style={{
-              padding: '36px 44px',
-              borderRadius: 'var(--radius-lg)',
-              background: 'linear-gradient(135deg, rgba(30, 41, 66, 0.85) 0%, rgba(20, 27, 44, 0.95) 100%)',
-              border: '1px solid rgba(236, 72, 153, 0.35)',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '30px',
-              alignItems: 'center'
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginBottom: '24px'
             }}
           >
             <div>
-              <div className="badge badge-warning" style={{ marginBottom: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Flame size={14} /> CYBER DEAL OF THE DAY
+              <div className="section-kicker" style={{ marginBottom: '6px' }}>
+                01 // Departments
               </div>
-              <h2 style={{ fontSize: '1.9rem', fontWeight: 800, marginBottom: '10px' }}>
-                Apex 34" Curved QD-OLED 240Hz Display
+              <h2 style={{ fontSize: '1.7rem', fontWeight: 700, letterSpacing: '-0.025em' }}>
+                Shop by Category
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '20px', lineHeight: 1.6 }}>
-                Ultrawide 3440x1440p gaming monitor with infinite contrast, 0.03ms response time and G-Sync HDR True Black 400.
-              </p>
-
-              {/* Countdown Ticker Boxes */}
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '24px' }}>
-                <div style={{ textAlign: 'center', background: 'rgba(0,0,0,0.4)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc' }}>
-                    {String(timeLeft.hours).padStart(2, '0')}
-                  </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Hours</div>
-                </div>
-                <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#a5b4fc' }}>:</span>
-                <div style={{ textAlign: 'center', background: 'rgba(0,0,0,0.4)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc' }}>
-                    {String(timeLeft.minutes).padStart(2, '0')}
-                  </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Mins</div>
-                </div>
-                <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#a5b4fc' }}>:</span>
-                <div style={{ textAlign: 'center', background: 'rgba(0,0,0,0.4)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#ec4899' }}>
-                    {String(timeLeft.seconds).padStart(2, '0')}
-                  </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Secs</div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div>
-                  <span style={{ fontSize: '1.8rem', fontWeight: 800, color: '#10b981' }}>₹64,999</span>
-                  <span style={{ fontSize: '1rem', color: 'var(--text-muted)', textDecoration: 'line-through', marginLeft: '10px' }}>₹79,999</span>
-                </div>
-                <Link to="/product/6601b1b2c3d4e5f6a7b8c907" className="btn btn-primary">
-                  Claim Deal Now <ArrowRight size={16} />
-                </Link>
-              </div>
             </div>
-
-            {/* Deal Image */}
-            <div style={{ borderRadius: '16px', overflow: 'hidden', height: '280px', border: '1px solid var(--border-subtle)' }}>
-              <img
-                src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80"
-                alt="Apex Curved OLED Monitor"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories Grid */}
-      <section style={{ padding: '20px 0 60px' }}>
-        <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px' }}>
-            <div>
-              <div className="badge badge-primary" style={{ marginBottom: '8px' }}>COLLECTIONS</div>
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Browse by Category</h2>
-            </div>
-            <Link to="/shop" style={{ color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              View All Categories <ArrowRight size={16} />
+            <Link
+              to="/shop"
+              style={{
+                color: 'var(--text-primary)',
+                fontWeight: 600,
+                fontSize: '0.88rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                borderBottom: '1px solid var(--accent-signal)',
+                paddingBottom: '2px'
+              }}
+            >
+              View all categories <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
-            {categories.map((cat) => (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '16px'
+            }}
+          >
+            {categories.map((cat, idx) => (
               <Link
                 key={cat._id || cat.name}
                 to={`/shop?category=${encodeURIComponent(cat.name)}`}
-                className="glass-card"
+                className="surface-card surface-card-interactive"
                 style={{
-                  padding: '24px',
+                  padding: '20px',
                   display: 'flex',
-                  alignItems: 'center',
+                  flexDirection: 'column',
                   gap: '16px',
-                  cursor: 'pointer'
+                  position: 'relative'
                 }}
               >
-                <div
-                  style={{
-                    width: '52px',
-                    height: '52px',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid var(--border-subtle)'
-                  }}
-                >
-                  {getCatIcon(cat.name)}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--bg-secondary)',
+                      border: '1px solid var(--border-strong)',
+                      color: 'var(--accent-signal)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}
+                  >
+                    {getCatIcon(cat.name)}
+                  </div>
+                  <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '4px' }}>{cat.name}</h4>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    {cat.itemCount ? `${cat.itemCount} items listed` : 'Explore hardware'}
+                  <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '4px' }}>
+                    {cat.name}
+                  </h3>
+                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--accent-cyan)' }}>
+                    {cat.itemCount ? `${cat.itemCount} products` : 'Explore range'} →
                   </div>
                 </div>
               </Link>
@@ -382,27 +481,69 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section style={{ padding: '20px 0 80px' }}>
+      {/* Featured Hardware Grid */}
+      <section style={{ padding: '28px 0 64px' }}>
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginBottom: '24px'
+            }}
+          >
             <div>
-              <div className="badge badge-warning" style={{ marginBottom: '8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Flame size={12} /> TOP RATED HARDWARE
+              <div className="section-kicker section-kicker-signal" style={{ marginBottom: '6px' }}>
+                02 // Curated Selection
               </div>
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Featured Tech Products</h2>
+              <h2 style={{ fontSize: '1.7rem', fontWeight: 700, letterSpacing: '-0.025em' }}>
+                Featured Hardware
+              </h2>
             </div>
-            <Link to="/shop" style={{ color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              Browse Complete Catalog <ArrowRight size={16} />
+            <Link
+              to="/shop"
+              style={{
+                color: 'var(--text-primary)',
+                fontWeight: 600,
+                fontSize: '0.88rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                borderBottom: '1px solid var(--accent-signal)',
+                paddingBottom: '2px'
+              }}
+            >
+              Browse complete catalog <ArrowRight size={14} />
             </Link>
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-muted)' }}>
-              Loading products from backend API...
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
+                gap: '20px'
+              }}
+            >
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="surface-card" style={{ overflow: 'hidden', padding: '16px' }}>
+                  <div className="skeleton" style={{ height: '200px', marginBottom: '14px' }} />
+                  <div className="skeleton" style={{ height: '14px', width: '40%', marginBottom: '10px' }} />
+                  <div className="skeleton" style={{ height: '20px', width: '85%', marginBottom: '16px' }} />
+                  <div className="skeleton" style={{ height: '32px', width: '100%' }} />
+                </div>
+              ))}
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
+                gap: '20px'
+              }}
+            >
               {featuredProducts.map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}
@@ -411,80 +552,184 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Promo Banner */}
-      {/* Premium Tech Experience Banner */}
-      <section style={{ padding: '0 0 60px' }}>
+      {/* Limited Allocation Drop Editorial Spotlight */}
+      <section style={{ padding: '0 0 64px' }}>
         <div className="container">
           <div
-            className="glass-card"
+            className="surface-card studio-grid-bg"
             style={{
-              padding: '48px',
+              padding: '38px',
               borderRadius: 'var(--radius-lg)',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(236, 72, 153, 0.18) 100%)',
-              border: '1px solid rgba(99, 102, 241, 0.35)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
+              backgroundColor: 'var(--bg-secondary)',
+              border: '1px solid var(--border-strong)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: '36px',
               alignItems: 'center',
-              gap: '28px',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(99, 102, 241, 0.2)'
+              position: 'relative',
+              overflow: 'hidden'
             }}
           >
-            <div style={{ maxWidth: '640px' }}>
-              <div
-                className="badge badge-primary"
+            <div>
+              <span className="badge badge-signal" style={{ marginBottom: '14px' }}>
+                03 // Limited Allocation Drop
+              </span>
+
+              <h2
                 style={{
-                  marginBottom: '14px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  letterSpacing: '0.04em'
+                  fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                  fontWeight: 700,
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.15,
+                  marginBottom: '12px'
                 }}
               >
-                <Sparkles size={14} /> ELEVATE YOUR TECH RIG • 2026 EDITION
-              </div>
-              <h3 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', fontWeight: 800, lineHeight: 1.25, marginBottom: '12px' }}>
-                Ready to Experience Next-Gen Performance?
-              </h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: 1.6, marginBottom: '20px' }}>
-                From studio-grade acoustic clarity to 240Hz OLED gaming displays and aerospace titanium smart wearables — build your dream setup today with guaranteed 2-year warranty and free express air dispatch.
+                Apex 34&quot; Curved QD-OLED 240Hz Display
+              </h2>
+
+              <p
+                style={{
+                  color: 'var(--text-secondary)',
+                  fontSize: '0.94rem',
+                  lineHeight: 1.6,
+                  marginBottom: '24px',
+                  maxWidth: '480px'
+                }}
+              >
+                3440×1440 ultrawide QD-OLED panel with 0.03ms pixel response, True Black 400 HDR certification, and factory-calibrated sRGB/DCI-P3 accuracy.
               </p>
 
-              {/* Visual Value Badges */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <span style={{ fontSize: '0.78rem', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', padding: '5px 12px', borderRadius: '20px', color: '#cbd5e1' }}>
-                  ✓ 100% Factory Sealed
-                </span>
-                <span style={{ fontSize: '0.78rem', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', padding: '5px 12px', borderRadius: '20px', color: '#cbd5e1' }}>
-                  ✓ 2-Year Nexus Warranty
-                </span>
-                <span style={{ fontSize: '0.78rem', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', padding: '5px 12px', borderRadius: '20px', color: '#cbd5e1' }}>
-                  ✓ 24h Express Air Courier
-                </span>
-                <span style={{ fontSize: '0.78rem', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', padding: '5px 12px', borderRadius: '20px', color: '#cbd5e1' }}>
-                  ✓ 7-Day Easy Replacement
-                </span>
+              {/* Glowing Tabular Countdown */}
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '26px' }}>
+                {[
+                  { label: 'HRS', val: timeLeft.hours },
+                  { label: 'MIN', val: timeLeft.minutes },
+                  { label: 'SEC', val: timeLeft.seconds }
+                ].map((unit, idx) => (
+                  <React.Fragment key={unit.label}>
+                    <div
+                      style={{
+                        background: 'var(--bg-primary)',
+                        border: '1px solid rgba(255, 92, 40, 0.35)',
+                        borderRadius: 'var(--radius-sm)',
+                        padding: '10px 14px',
+                        minWidth: '64px',
+                        textAlign: 'center',
+                        boxShadow: '0 0 18px rgba(255, 92, 40, 0.12)'
+                      }}
+                    >
+                      <div className="mono" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                        {String(unit.val).padStart(2, '0')}
+                      </div>
+                      <div className="mono" style={{ fontSize: '0.62rem', color: 'var(--accent-cyan)', letterSpacing: '0.08em' }}>
+                        {unit.label}
+                      </div>
+                    </div>
+                    {idx < 2 && (
+                      <span className="mono" style={{ color: 'var(--accent-signal)', fontWeight: 700 }}>
+                        :
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '18px' }}>
+                <div>
+                  <span className="mono" style={{ fontSize: '1.65rem', fontWeight: 700 }}>
+                    ₹64,999
+                  </span>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: '0.95rem',
+                      color: 'var(--text-muted)',
+                      textDecoration: 'line-through',
+                      marginLeft: '10px'
+                    }}
+                  >
+                    ₹79,999
+                  </span>
+                </div>
+                <Link to="/product/6601b1b2c3d4e5f6a7b8c907" className="btn btn-primary">
+                  View Monitor <ArrowRight size={16} />
+                </Link>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '200px' }}>
-              <Link to="/shop" className="btn btn-primary btn-lg" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                Explore Hardware <ArrowRight size={18} />
-              </Link>
-              <button
-                onClick={() => setShowConfigurator(true)}
-                className="btn btn-secondary btn-lg"
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', border: '1px solid rgba(236, 72, 153, 0.4)', color: '#f472b6' }}
-              >
-                <Sparkles size={16} /> 30s Setup Matcher
-              </button>
+            <div
+              className="studio-vignette"
+              style={{
+                borderRadius: 'var(--radius-md)',
+                overflow: 'hidden',
+                height: '305px',
+                border: '1px solid var(--border-strong)',
+                position: 'relative'
+              }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80"
+                alt="Apex 34 Curved OLED Monitor"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.92) contrast(1.05)' }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(135deg, rgba(9,10,14,0.28) 0%, transparent 50%, rgba(9,10,14,0.55) 100%)',
+                  pointerEvents: 'none'
+                }}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Hardware Configurator Modal */}
+      {/* Setup Finder Callout */}
+      <section style={{ padding: '0 0 40px' }}>
+        <div className="container">
+          <div
+            className="surface-card"
+            style={{
+              padding: '34px 36px',
+              borderRadius: 'var(--radius-lg)',
+              background: 'linear-gradient(125deg, var(--bg-surface) 0%, rgba(34,211,238,0.06) 55%, rgba(255,92,40,0.08) 100%)',
+              border: '1px solid var(--border-strong)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '24px'
+            }}
+          >
+            <div style={{ maxWidth: '600px' }}>
+              <div className="section-kicker" style={{ marginBottom: '6px' }}>
+                04 // Guided Hardware Selection
+              </div>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '8px' }}>
+                Building a new workstation or studio rig?
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                Answer two quick questions about your primary workload and budget to get a tailored pairing from our in-stock catalog.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <button onClick={() => setShowConfigurator(true)} className="btn btn-primary btn-lg">
+                <SlidersHorizontal size={16} /> Launch Setup Finder
+              </button>
+              <Link to="/shop" className="btn btn-secondary btn-lg">
+                Explore All
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {showConfigurator && (
         <HardwareConfiguratorModal
           onClose={() => setShowConfigurator(false)}

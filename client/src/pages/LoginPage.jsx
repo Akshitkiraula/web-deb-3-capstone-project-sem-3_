@@ -41,69 +41,81 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="container animate-fade-in" style={{ padding: '60px 24px', display: 'flex', justifyContent: 'center' }}>
-      <div className="glass-card" style={{ width: '100%', maxWidth: '440px', padding: '40px', borderRadius: 'var(--radius-lg)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 14px',
-              fontSize: '22px'
-            }}
+    <div
+      className="container animate-fade-in"
+      style={{
+        padding: '64px 24px',
+        display: 'flex',
+        justifyContent: 'center',
+        position: 'relative'
+      }}
+    >
+      <div
+        className="surface-card"
+        style={{
+          width: '100%',
+          maxWidth: '440px',
+          padding: '36px 32px',
+          border: '1px solid var(--border-strong)',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.65), 0 0 42px rgba(255, 92, 40, 0.09)'
+        }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+          <svg
+            width="38"
+            height="38"
+            viewBox="0 0 32 32"
+            fill="none"
+            style={{ margin: '0 auto 14px', display: 'block' }}
+            aria-hidden="true"
           >
-            ⚡
+            <rect width="32" height="32" rx="7" fill="#11131B" stroke="rgba(255,255,255,0.2)" strokeWidth="1.2" />
+            <rect x="7" y="7" width="7.5" height="18" fill="#F4F6FA" />
+            <rect x="17.5" y="7" width="7.5" height="7.5" fill="#FF5C28" />
+            <rect x="17.5" y="17.5" width="7.5" height="7.5" fill="#22D3EE" />
+          </svg>
+          <div className="section-kicker" style={{ marginBottom: '8px' }}>
+            STUDIO ACCESS
           </div>
-          <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Welcome Back</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
-            Sign in to access your orders, cart, and profile.
+          <h1 style={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '-0.025em' }}>
+            Sign in to NexusMart
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '4px' }}>
+            Access your orders, saved addresses, and wishlist.
           </p>
         </div>
 
         {error && (
           <div
             className="badge badge-danger"
-            style={{ width: '100%', padding: '10px 14px', marginBottom: '20px', borderRadius: '8px', textTransform: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+            style={{
+              width: '100%',
+              padding: '10px 12px',
+              marginBottom: '18px',
+              textTransform: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
           >
-            <AlertCircle size={16} /> {error}
+            <AlertCircle size={15} /> {error}
           </div>
         )}
-
-        {/* Demo Fast Autofill Pills */}
-        <div style={{ background: 'rgba(0,0,0,0.3)', padding: '12px', borderRadius: '8px', marginBottom: '20px' }}>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: 700 }}>
-            ⚡ Capstone Viva Fast Demo Accounts
-          </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button
-              type="button"
-              onClick={() => autofillDemo('customer')}
-              className="btn btn-secondary btn-sm"
-              style={{ flex: 1, fontSize: '0.78rem' }}
-            >
-              <User size={13} /> Customer
-            </button>
-            <button
-              type="button"
-              onClick={() => autofillDemo('admin')}
-              className="btn btn-primary btn-sm"
-              style={{ flex: 1, fontSize: '0.78rem' }}
-            >
-              <Shield size={13} /> Admin
-            </button>
-          </div>
-        </div>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label">Email Address</label>
             <div style={{ position: 'relative' }}>
-              <Mail size={16} style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-muted)' }} />
+              <Mail
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'var(--text-muted)'
+                }}
+              />
               <input
                 type="email"
                 required
@@ -111,7 +123,7 @@ const LoginPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '36px' }}
               />
             </div>
           </div>
@@ -119,7 +131,16 @@ const LoginPage = () => {
           <div className="form-group">
             <label className="form-label">Password</label>
             <div style={{ position: 'relative' }}>
-              <Lock size={16} style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-muted)' }} />
+              <Lock
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'var(--text-muted)'
+                }}
+              />
               <input
                 type="password"
                 required
@@ -127,7 +148,7 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '36px' }}
               />
             </div>
           </div>
@@ -135,17 +156,60 @@ const LoginPage = () => {
           <button
             type="submit"
             className="btn btn-primary btn-lg"
-            style={{ width: '100%', marginTop: '10px', marginBottom: '20px' }}
+            style={{ width: '100%', marginTop: '6px', marginBottom: '20px' }}
             disabled={loading}
           >
-            {loading ? 'Signing In...' : 'Sign In'} <ArrowRight size={18} />
+            {loading ? 'Signing In...' : 'Sign In'} <ArrowRight size={17} />
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-          Don't have an account?{' '}
-          <Link to={`/register${redirect ? `?redirect=${redirect}` : ''}`} style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-            Register here
+        {/* Discreet Demo Credentials Box */}
+        <div
+          style={{
+            background: 'var(--bg-secondary)',
+            border: '1px solid var(--border-subtle)',
+            padding: '12px',
+            borderRadius: 'var(--radius-sm)',
+            marginBottom: '20px'
+          }}
+        >
+          <div
+            className="mono"
+            style={{
+              fontSize: '0.68rem',
+              color: 'var(--accent-cyan)',
+              marginBottom: '8px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.07em'
+            }}
+          >
+            Quick Fill Demo Accounts
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={() => autofillDemo('customer')}
+              className="btn btn-secondary btn-sm"
+            >
+              <User size={13} /> Customer
+            </button>
+            <button
+              type="button"
+              onClick={() => autofillDemo('admin')}
+              className="btn btn-secondary btn-sm"
+            >
+              <Shield size={13} color="var(--accent-signal)" /> Admin
+            </button>
+          </div>
+        </div>
+
+        <div style={{ textAlign: 'center', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+          New to NexusMart?{' '}
+          <Link
+            to={`/register${redirect ? `?redirect=${redirect}` : ''}`}
+            style={{ color: 'var(--accent-signal)', fontWeight: 600 }}
+          >
+            Create an account
           </Link>
         </div>
       </div>

@@ -1,122 +1,198 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Truck, RotateCcw, Headphones, Code2 } from 'lucide-react';
+import { ShieldCheck, Truck, RotateCcw, Headphones } from 'lucide-react';
 
 const Footer = () => {
   return (
     <footer
+      className="no-print"
       style={{
-        background: '#070a10',
+        background: 'var(--bg-secondary)',
         borderTop: '1px solid var(--border-subtle)',
-        marginTop: '60px',
-        paddingTop: '50px',
-        paddingBottom: '30px'
+        marginTop: '72px',
+        paddingTop: '48px',
+        paddingBottom: '76px'
       }}
     >
       <div className="container">
-        {/* Features bar */}
+        {/* 4 Fulfillment Guarantee Tiles */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gap: '16px',
             paddingBottom: '40px',
             borderBottom: '1px solid var(--border-subtle)',
             marginBottom: '40px'
           }}
         >
-          <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-            <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'rgba(99,102,241,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#818cf8' }}>
-              <Truck size={24} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Pan-India Free Delivery</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>On all orders above ₹50,000</div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-            <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'rgba(16,185,129,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#34d399' }}>
-              <ShieldCheck size={24} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>100% Genuine Tech</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Official brand warranty included</div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-            <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'rgba(236,72,153,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#f472b6' }}>
-              <RotateCcw size={24} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>7-Day Easy Returns</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Instant refund simulation</div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-            <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'rgba(245,158,11,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fbbf24' }}>
-              <Headphones size={24} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>24/7 Dedicated Support</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Live chat & ticketing assistance</div>
-            </div>
-          </div>
+          {[
+            {
+              icon: Truck,
+              title: 'Pan-India Air Shipping',
+              sub: 'Complimentary above ₹50,000',
+              accent: 'var(--accent-cyan)'
+            },
+            {
+              icon: ShieldCheck,
+              title: '2-Year Official Warranty',
+              sub: 'Authorized brand coverage',
+              accent: 'var(--accent-success)'
+            },
+            {
+              icon: RotateCcw,
+              title: '7-Day Easy Replacement',
+              sub: 'Doorstep inspection & pickup',
+              accent: 'var(--accent-signal)'
+            },
+            {
+              icon: Headphones,
+              title: 'Specialist Support',
+              sub: 'Mon–Sat · 9:00 AM to 8:00 PM IST',
+              accent: 'var(--text-primary)'
+            }
+          ].map((tile) => {
+            const Icon = tile.icon;
+            return (
+              <div
+                key={tile.title}
+                className="surface-card"
+                style={{
+                  padding: '16px',
+                  display: 'flex',
+                  gap: '14px',
+                  alignItems: 'center'
+                }}
+              >
+                <div
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'var(--bg-secondary)',
+                    border: '1px solid var(--border-subtle)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: tile.accent,
+                    flexShrink: 0
+                  }}
+                >
+                  <Icon size={20} strokeWidth={1.8} />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                    {tile.title}
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                    {tile.sub}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Main Footer Links */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '30px', marginBottom: '40px' }}>
+        {/* Store Navigation & Studio Info */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+            gap: '32px',
+            marginBottom: '40px'
+          }}
+        >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-              <span style={{ fontSize: '22px' }}>⚡</span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800 }}>NEXUS<span style={{ color: '#6366f1' }}>MART</span></span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="6" fill="#161923" stroke="rgba(255,255,255,0.18)" strokeWidth="1.2" />
+                <rect x="7" y="7" width="7.5" height="18" fill="#F4F6FA" />
+                <rect x="17.5" y="7" width="7.5" height="7.5" fill="#FF5C28" />
+                <rect x="17.5" y="17.5" width="7.5" height="7.5" fill="#22D3EE" />
+              </svg>
+              <span style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
+                nexusmart
+              </span>
             </div>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
-              Premier destination for flagship developer workstations, audiophile sound equipment, and competitive esports gear with verified pan-India express fulfillment.
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '14px' }}>
+              Curated audio gear, creator workstations, wearables, and competitive peripherals shipped directly from our Bengaluru fulfillment center.
             </p>
-            <div className="badge badge-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={14} /> Authorized Premium Hardware Retailer
+            <div
+              className="mono"
+              style={{
+                display: 'inline-block',
+                fontSize: '0.74rem',
+                color: 'var(--text-muted)',
+                padding: '4px 8px',
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-xs)'
+              }}
+            >
+              GSTIN: 29AAACN8921K1ZM
             </div>
           </div>
 
           <div>
-            <div style={{ fontWeight: 700, marginBottom: '14px', color: '#fff' }}>Shop Categories</div>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              <li><Link to="/shop?category=Electronics%20%26%20Audio">Electronics & Audio</Link></li>
+            <div className="mono" style={{ fontWeight: 600, fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '14px', color: 'var(--text-muted)' }}>
+              Departments
+            </div>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+              <li><Link to="/shop?category=Electronics%20%26%20Audio">Electronics &amp; Audio</Link></li>
               <li><Link to="/shop?category=Smart%20Wearables">Smart Wearables</Link></li>
-              <li><Link to="/shop?category=Laptops%20%26%20Workstations">Laptops & Workstations</Link></li>
-              <li><Link to="/shop?category=Gaming%20Gear">Gaming Gear & Peripherals</Link></li>
+              <li><Link to="/shop?category=Laptops%20%26%20Workstations">Laptops &amp; Workstations</Link></li>
+              <li><Link to="/shop?category=Gaming%20Gear">Gaming Gear</Link></li>
             </ul>
           </div>
 
           <div>
-            <div style={{ fontWeight: 700, marginBottom: '14px', color: '#fff' }}>Quick Navigation</div>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              <li><Link to="/shop">Product Catalog</Link></li>
-              <li><Link to="/cart">Cart & Checkout Flow</Link></li>
-              <li><Link to="/profile">Customer Profile & Tracking</Link></li>
-              <li><Link to="/admin">Admin Control Panel</Link></li>
+            <div className="mono" style={{ fontWeight: 600, fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '14px', color: 'var(--text-muted)' }}>
+              Customer Account
+            </div>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+              <li><Link to="/shop">Browse Full Catalog</Link></li>
+              <li><Link to="/cart">Shopping Bag</Link></li>
+              <li><Link to="/wishlist">Saved Wishlist</Link></li>
+              <li><Link to="/profile">Orders &amp; Tracking</Link></li>
+              <li><Link to="/admin">Store Management</Link></li>
             </ul>
           </div>
 
           <div>
-            <div style={{ fontWeight: 700, marginBottom: '14px', color: '#fff' }}>Technology Stack</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>React 18</span>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>Node.js & Express</span>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>MongoDB & Mongoose</span>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>JWT & Bcrypt</span>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>Vite</span>
-              <span className="badge" style={{ background: 'rgba(255,255,255,0.06)' }}>RESTful APIs</span>
+            <div className="mono" style={{ fontWeight: 600, fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '14px', color: 'var(--text-muted)' }}>
+              Fulfillment Studio
+            </div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+              <div>100 Silicon Boulevard, Indiranagar</div>
+              <div>Bengaluru, Karnataka 560001</div>
+              <div style={{ marginTop: '8px', color: 'var(--text-primary)', fontWeight: 600 }}>
+                support@nexusmart.in
+              </div>
+              <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', marginTop: '4px' }}>
+                +91 80 4120 9800
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div style={{ textAlign: 'center', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-          © 2026 NexusMart Technologies Inc. All rights reserved. Precision engineered for high-performance hardware enthusiasts.
+        {/* Bottom Legal Line */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '12px',
+            paddingTop: '20px',
+            borderTop: '1px solid var(--border-subtle)',
+            fontSize: '0.8rem',
+            color: 'var(--text-muted)'
+          }}
+        >
+          <span>© 2026 Nexus Retail Technologies India Pvt. Ltd.</span>
+          <span className="mono" style={{ fontSize: '0.74rem' }}>
+            PRICES INCLUSIVE OF APPLICABLE GST · INSURED EXPRESS DELIVERY
+          </span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 
 const CartContext = createContext();
 
@@ -52,7 +53,7 @@ export const CartProvider = ({ children }) => {
             product: product._id,
             name: product.name,
             price: product.price,
-            image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
+            image: product.images?.[0] || HARDWARE_FALLBACK_IMAGE,
             category: product.category,
             stock: product.stock,
             quantity

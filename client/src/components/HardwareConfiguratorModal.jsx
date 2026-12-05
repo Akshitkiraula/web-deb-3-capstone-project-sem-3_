@@ -1,19 +1,54 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ArrowRight, Check, ShoppingBag, Gamepad2, Code2, Headphones, Activity, RefreshCw } from 'lucide-react';
+import {
+  X,
+  SlidersHorizontal,
+  ArrowRight,
+  ShoppingBag,
+  Gamepad2,
+  Code2,
+  Headphones,
+  Activity,
+  RefreshCw
+} from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useNotification } from '../context/NotificationContext';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 
 const objectives = [
-  { id: 'gaming', title: 'Esports & Gaming', desc: 'Ultra-low latency, 240Hz visual fidelity & mechanical switches', icon: Gamepad2, cat: 'Gaming Gear' },
-  { id: 'coding', title: 'Engineering & Coding', desc: 'Heavy multitasking, multi-screen real-estate & ergonomics', icon: Code2, cat: 'Laptops & Workstations' },
-  { id: 'audio', title: 'Studio Audio & Hi-Fi', desc: 'Lossless audio streaming, studio microphones & ANC acoustics', icon: Headphones, cat: 'Electronics & Audio' },
-  { id: 'wearables', title: 'Biometrics & Travel', desc: 'All-day smart tracking, titanium rings & heads-up AR vision', icon: Activity, cat: 'Smart Wearables' }
+  {
+    id: 'gaming',
+    title: 'Esports & Gaming',
+    desc: 'Low-latency wireless sensors, 240Hz OLED panels, and gasket-mounted keyboards.',
+    icon: Gamepad2,
+    cat: 'Gaming Gear'
+  },
+  {
+    id: 'coding',
+    title: 'Engineering & Creative',
+    desc: 'High-RAM creator laptops and color-accurate workstation displays.',
+    icon: Code2,
+    cat: 'Laptops & Workstations'
+  },
+  {
+    id: 'audio',
+    title: 'Studio Audio & Focus',
+    desc: 'Lossless ANC headphones and room-filling wireless speakers.',
+    icon: Headphones,
+    cat: 'Electronics & Audio'
+  },
+  {
+    id: 'wearables',
+    title: 'Wearables & Travel',
+    desc: 'Titanium smartwatches with dual-band GPS and multi-day battery life.',
+    icon: Activity,
+    cat: 'Smart Wearables'
+  }
 ];
 
 const budgets = [
-  { id: 'budget_tier1', label: 'Budget-Friendly', range: 'Under ₹15,000', max: 15000 },
-  { id: 'budget_tier2', label: 'Pro Enthusiast', range: '₹15,000 - ₹50,000', min: 15000, max: 50000 },
-  { id: 'budget_tier3', label: 'Ultra Flagship', range: 'Above ₹50,000', min: 50000 }
+  { id: 'budget_tier1', label: 'Essential', range: 'Under ₹15,000', max: 15000 },
+  { id: 'budget_tier2', label: 'Enthusiast', range: '₹15,000 – ₹50,000', min: 15000, max: 50000 },
+  { id: 'budget_tier3', label: 'Flagship', range: 'Above ₹50,000', min: 50000 }
 ];
 
 const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
@@ -44,67 +79,52 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
 
   const handleAddBundleToCart = () => {
     recommendations.forEach((p) => addToCart(p, 1));
-    showToast('Bundle Added to Bag! 🚀', `Added ${recommendations.length} custom matched hardware items`, 'success');
+    showToast('Setup added to bag', `${recommendations.length} recommended items added`, 'success');
     onClose();
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(5, 8, 15, 0.85)',
-        backdropFilter: 'blur(16px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px'
-      }}
-    >
+    <div className="modal-backdrop" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
-        className="glass-card animate-fade-in"
+        className="modal-panel animate-fade-in"
         style={{
           width: '100%',
-          maxWidth: '720px',
-          borderRadius: '20px',
-          background: '#0d1322',
-          border: '1px solid rgba(99, 102, 241, 0.4)',
-          overflow: 'hidden'
+          maxWidth: '680px',
+          maxHeight: '90vh',
+          overflowY: 'auto'
         }}
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div
           style={{
-            padding: '22px 28px',
+            padding: '18px 24px',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            background: 'rgba(20, 27, 44, 0.7)'
+            background: 'var(--bg-secondary)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)',
+                width: '36px',
+                height: '36px',
+                borderRadius: 'var(--radius-sm)',
+                background: 'var(--accent-signal-soft)',
+                border: '1px solid rgba(255, 92, 40, 0.35)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#fff'
+                color: 'var(--accent-signal)'
               }}
             >
-              <Sparkles size={20} />
+              <SlidersHorizontal size={16} />
             </div>
             <div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800 }}>
-                Hardware Match Configurator
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                Step {step} of 3: {step === 1 ? 'Primary Objective' : step === 2 ? 'Budget Allocation' : 'Recommended Match'}
+              <div style={{ fontSize: '1.08rem', fontWeight: 700 }}>Setup Finder</div>
+              <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent-cyan)' }}>
+                STEP 0{step} / 03 · {step === 1 ? 'WORKLOAD' : step === 2 ? 'BUDGET' : 'RECOMMENDED PAIRINGS'}
               </div>
             </div>
           </div>
@@ -112,25 +132,30 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
           <button
             onClick={onClose}
             className="btn btn-secondary btn-sm"
-            style={{ borderRadius: '50%', width: '36px', height: '36px', padding: 0 }}
+            style={{ width: '34px', height: '34px', padding: 0 }}
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Body */}
-        <div style={{ padding: '28px' }}>
-          {/* Step 1: Select Objective */}
+        <div style={{ padding: '26px' }}>
           {step === 1 && (
             <div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px' }}>
-                What is your main hardware focus?
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '4px' }}>
+                What are you equipping for?
               </h3>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '20px' }}>
-                Select the domain you are building or upgrading your workstation for.
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '18px' }}>
+                Choose the primary category for your studio or desktop setup.
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '24px' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gap: '12px',
+                  marginBottom: '22px'
+                }}
+              >
                 {objectives.map((obj) => {
                   const Icon = obj.icon;
                   const isSelected = selectedObjective?.id === obj.id;
@@ -140,18 +165,18 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                       onClick={() => setSelectedObjective(obj)}
                       style={{
                         padding: '16px',
-                        borderRadius: '12px',
-                        background: isSelected ? 'rgba(99, 102, 241, 0.18)' : 'rgba(255,255,255,0.03)',
-                        border: isSelected ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                        borderRadius: 'var(--radius-sm)',
+                        background: isSelected ? 'var(--accent-signal-soft)' : 'var(--bg-secondary)',
+                        border: isSelected ? '1.5px solid var(--accent-signal)' : '1px solid var(--border-subtle)',
                         cursor: 'pointer',
-                        transition: 'all 0.2s ease'
+                        transition: 'all var(--transition-fast)'
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                        <Icon size={20} color={isSelected ? 'var(--accent-primary)' : '#94a3b8'} />
-                        <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#f8fafc' }}>{obj.title}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '6px' }}>
+                        <Icon size={18} color={isSelected ? 'var(--accent-signal)' : 'var(--accent-cyan)'} />
+                        <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>{obj.title}</div>
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                         {obj.desc}
                       </div>
                     </div>
@@ -164,25 +189,23 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                   onClick={() => setStep(2)}
                   className="btn btn-primary"
                   disabled={!selectedObjective}
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
-                  Continue to Budget <ArrowRight size={16} />
+                  Continue <ArrowRight size={15} />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Step 2: Select Budget */}
           {step === 2 && (
             <div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px' }}>
-                What is your target investment range?
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '4px' }}>
+                Select your target budget
               </h3>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '20px' }}>
-                We will match specs and value algorithms according to your price ceiling.
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '18px' }}>
+                We will filter our current inventory to match your range.
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
                 {budgets.map((b) => {
                   const isSelected = selectedBudget?.id === b.id;
                   return (
@@ -190,10 +213,10 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                       key={b.id}
                       onClick={() => setSelectedBudget(b)}
                       style={{
-                        padding: '16px 20px',
-                        borderRadius: '12px',
-                        background: isSelected ? 'rgba(99, 102, 241, 0.18)' : 'rgba(255,255,255,0.03)',
-                        border: isSelected ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                        padding: '14px 18px',
+                        borderRadius: 'var(--radius-sm)',
+                        background: isSelected ? 'var(--accent-signal-soft)' : 'var(--bg-secondary)',
+                        border: isSelected ? '1.5px solid var(--accent-signal)' : '1px solid var(--border-subtle)',
                         cursor: 'pointer',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -201,10 +224,10 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                       }}
                     >
                       <div>
-                        <div style={{ fontWeight: 700, color: '#f8fafc' }}>{b.label}</div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Target price band</div>
+                        <div style={{ fontWeight: 600 }}>{b.label}</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Price tier</div>
                       </div>
-                      <div style={{ fontWeight: 800, color: 'var(--accent-primary)', fontSize: '1.05rem' }}>
+                      <div className="mono" style={{ fontWeight: 700, fontSize: '0.96rem', color: isSelected ? 'var(--accent-signal)' : 'var(--text-primary)' }}>
                         {b.range}
                       </div>
                     </div>
@@ -220,61 +243,76 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                   onClick={handleComputeRecommendations}
                   className="btn btn-primary"
                   disabled={!selectedBudget}
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
-                  Compute Recommendations <Sparkles size={16} />
+                  Show Recommendations <ArrowRight size={15} />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Step 3: Recommendations Output */}
           {step === 3 && (
             <div>
-              <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+              <div style={{ marginBottom: '18px' }}>
                 <span className="badge badge-success" style={{ marginBottom: '8px' }}>
-                  98.4% HARDWARE PROFILE MATCH
+                  In-Stock Recommendations
                 </span>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>
-                  Personalized Setup Recommendation
+                <h3 style={{ fontSize: '1.22rem', fontWeight: 700 }}>
+                  Suggested Hardware for {selectedObjective.title}
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  Handpicked for: <strong>{selectedObjective.title}</strong> within <strong>{selectedBudget.range}</strong>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  Filtered for your {selectedBudget.range} target.
                 </p>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gap: '14px',
+                  marginBottom: '22px'
+                }}
+              >
                 {recommendations.map((p) => (
                   <div
                     key={p._id}
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      borderRadius: '12px',
-                      padding: '16px',
+                      background: 'var(--bg-secondary)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '14px',
                       border: '1px solid var(--border-subtle)',
                       display: 'flex',
                       flexDirection: 'column'
                     }}
                   >
                     <img
-                      src={p.images?.[0]}
+                      src={p.images?.[0] || HARDWARE_FALLBACK_IMAGE}
                       alt={p.name}
-                      style={{ width: '100%', height: '120px', objectFit: 'cover', borderRadius: '8px', marginBottom: '10px' }}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                      }}
+                      style={{
+                        width: '100%',
+                        height: '124px',
+                        objectFit: 'cover',
+                        borderRadius: 'var(--radius-xs)',
+                        marginBottom: '10px'
+                      }}
                     />
-                    <div style={{ fontSize: '0.75rem', color: '#a5b4fc', textTransform: 'uppercase', fontWeight: 700 }}>
+                    <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', textTransform: 'uppercase' }}>
                       {p.category}
                     </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, margin: '4px 0 6px', color: '#f8fafc' }}>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 600, margin: '4px 0 6px' }}>
                       {p.name}
                     </div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--accent-primary)', marginTop: 'auto' }}>
+                    <div className="mono" style={{ fontSize: '1.08rem', fontWeight: 700, marginTop: 'auto' }}>
                       ₹{p.price.toLocaleString('en-IN')}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <button
                   onClick={() => {
                     setStep(1);
@@ -282,17 +320,12 @@ const HardwareConfiguratorModal = ({ onClose, allProducts = [] }) => {
                     setSelectedBudget(null);
                   }}
                   className="btn btn-secondary btn-sm"
-                  style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
-                  <RefreshCw size={14} /> Reconfigure
+                  <RefreshCw size={13} /> Start Over
                 </button>
 
-                <button
-                  onClick={handleAddBundleToCart}
-                  className="btn btn-primary btn-lg"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <ShoppingBag size={18} /> Add Matched Setup to Bag
+                <button onClick={handleAddBundleToCart} className="btn btn-primary" disabled={recommendations.length === 0}>
+                  <ShoppingBag size={16} /> Add Recommended Items to Bag
                 </button>
               </div>
             </div>

@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, ShoppingBag, Heart, Check, Star, ShieldCheck, Truck, ArrowRight } from 'lucide-react';
+import { X, ShoppingBag, Heart, Check, ArrowRight } from 'lucide-react';
 import Rating from './Rating';
 import { useCart } from '../context/CartContext';
 import { useNotification } from '../context/NotificationContext';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 
 const QuickViewModal = ({ product, onClose }) => {
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
   const { showToast } = useNotification();
-  const [selectedImg, setSelectedImg] = useState(product?.images?.[0] || '');
+  const [selectedImg, setSelectedImg] = useState(product?.images?.[0] || HARDWARE_FALLBACK_IMAGE);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -23,117 +24,109 @@ const QuickViewModal = ({ product, onClose }) => {
   const handleAddToCart = () => {
     addToCart(product, quantity);
     setAdded(true);
-    showToast('Added to Cart! 🛒', `${quantity}x ${product.name} added`, 'success');
+    showToast('Added to bag', `${quantity}× ${product.name} added to your shopping bag`, 'success');
     setTimeout(() => setAdded(false), 1500);
   };
 
   const handleWishlist = () => {
     toggleWishlist(product);
     if (!inWishlist) {
-      showToast('Saved to Wishlist! ❤️', `${product.name} saved for later`, 'success');
+      showToast('Saved to wishlist', `${product.name} saved for later`, 'success');
     } else {
-      showToast('Removed from Wishlist', `${product.name} removed`, 'info');
+      showToast('Removed from wishlist', `${product.name} removed`, 'info');
     }
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9998,
-        background: 'rgba(5, 8, 15, 0.85)',
-        backdropFilter: 'blur(16px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px'
-      }}
-      onClick={onClose}
-    >
+    <div className="modal-backdrop" onClick={onClose}>
       <div
-        className="glass-card animate-fade-in"
+        className="modal-panel animate-fade-in"
         style={{
           width: '100%',
           maxWidth: '840px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          borderRadius: '20px',
-          background: '#0d1322',
-          border: '1px solid rgba(99, 102, 241, 0.4)',
-          padding: '32px',
+          padding: '28px',
           position: 'relative'
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
+          className="btn btn-secondary btn-sm"
           style={{
             position: 'absolute',
-            top: '20px',
-            right: '20px',
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '50%',
-            width: '36px',
-            height: '36px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--text-muted)',
-            cursor: 'pointer'
+            top: '18px',
+            right: '18px',
+            width: '34px',
+            height: '34px',
+            padding: 0
           }}
+          aria-label="Close quick view"
         >
-          <X size={18} />
+          <X size={16} />
         </button>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px' }}>
-          {/* Gallery View */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '28px' }}>
+          {/* Gallery */}
           <div>
             <div
+              className="studio-vignette"
               style={{
                 width: '100%',
-                height: '320px',
-                borderRadius: '12px',
+                height: '310px',
+                borderRadius: 'var(--radius-sm)',
                 overflow: 'hidden',
-                background: '#070b13',
-                marginBottom: '12px'
+                backgroundColor: 'var(--bg-secondary)',
+                border: '1px solid var(--border-subtle)',
+                marginBottom: '10px'
               }}
             >
               <img
-                src={selectedImg || product.images?.[0]}
+                src={selectedImg || product.images?.[0] || HARDWARE_FALLBACK_IMAGE}
                 alt={product.name}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
             {product.images && product.images.length > 1 && (
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {product.images.map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setSelectedImg(img)}
                     style={{
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '8px',
+                      width: '54px',
+                      height: '54px',
+                      borderRadius: 'var(--radius-xs)',
                       overflow: 'hidden',
-                      border: selectedImg === img ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                      border: selectedImg === img ? '2px solid var(--accent-signal)' : '1px solid var(--border-subtle)',
                       padding: 0,
-                      cursor: 'pointer',
-                      background: '#070b13'
+                      background: 'var(--bg-secondary)'
                     }}
                   >
-                    <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img
+                      src={img}
+                      alt=""
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                      }}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Details */}
+          {/* Info */}
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: '0.8rem', color: '#a5b4fc', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', paddingRight: '38px', gap: '8px', flexWrap: 'wrap' }}>
+              <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.06em' }}>
                 {product.category}
               </span>
               <span className={`badge ${product.stock > 0 ? 'badge-success' : 'badge-danger'}`}>
@@ -141,60 +134,79 @@ const QuickViewModal = ({ product, onClose }) => {
               </span>
             </div>
 
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, lineHeight: 1.3, marginBottom: '10px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.25, marginBottom: '10px' }}>
               {product.name}
             </h2>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <Rating value={product.rating} size={15} />
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                {product.rating} ({product.numReviews} verified reviews)
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <Rating value={product.rating} size={14} />
+              <span className="mono" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                {product.rating} ({product.numReviews} reviews)
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', marginBottom: '16px' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
+              <span className="mono" style={{ fontSize: '1.6rem', fontWeight: 700 }}>
                 ₹{product.price.toLocaleString('en-IN')}
               </span>
               {discountPercent && (
                 <>
-                  <span style={{ color: 'var(--text-muted)', textDecoration: 'line-through', fontSize: '1.1rem' }}>
+                  <span className="mono" style={{ color: 'var(--text-muted)', textDecoration: 'line-through', fontSize: '0.96rem' }}>
                     ₹{product.originalPrice.toLocaleString('en-IN')}
                   </span>
-                  <span className="badge badge-primary">-{discountPercent}% OFF</span>
+                  <span className="badge badge-signal">-{discountPercent}%</span>
                 </>
               )}
             </div>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '20px' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '18px' }}>
               {product.description}
             </p>
 
-            {/* Specs Snippet */}
-            {product.specs && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '20px', background: 'rgba(255,255,255,0.02)', padding: '12px', borderRadius: '8px' }}>
+            {product.specs && product.specs.length > 0 && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '10px',
+                  marginBottom: '18px',
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-subtle)',
+                  padding: '12px',
+                  borderRadius: 'var(--radius-sm)'
+                }}
+              >
                 {product.specs.slice(0, 4).map((spec, i) => (
-                  <div key={i} style={{ fontSize: '0.8rem' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>{spec.key}: </span>
-                    <span style={{ fontWeight: 600, color: '#f8fafc' }}>{spec.value}</span>
+                  <div key={i} style={{ fontSize: '0.78rem' }}>
+                    <div style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{spec.key}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{spec.value}</div>
                   </div>
                 ))}
               </div>
             )}
 
-            {/* Actions: Quantity + Add To Cart + Wishlist */}
-            <div style={{ display: 'flex', gap: '12px', marginTop: 'auto', alignItems: 'center' }}>
-              <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.06)', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', alignItems: 'center' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  background: 'var(--bg-secondary)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border-strong)'
+                }}
+              >
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  style={{ padding: '8px 12px', background: 'transparent', color: '#fff', cursor: 'pointer' }}
+                  style={{ padding: '8px 12px', color: 'var(--text-primary)' }}
                 >
                   -
                 </button>
-                <span style={{ padding: '0 8px', fontWeight: 700 }}>{quantity}</span>
+                <span className="mono" style={{ padding: '0 8px', fontWeight: 700 }}>
+                  {quantity}
+                </span>
                 <button
-                  onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                  style={{ padding: '8px 12px', background: 'transparent', color: '#fff', cursor: 'pointer' }}
+                  onClick={() => setQuantity((q) => Math.min(product.stock || 99, q + 1))}
+                  style={{ padding: '8px 12px', color: 'var(--text-primary)' }}
                 >
                   +
                 </button>
@@ -208,24 +220,20 @@ const QuickViewModal = ({ product, onClose }) => {
               >
                 {added ? (
                   <>
-                    <Check size={16} /> Added!
+                    <Check size={15} /> Added
                   </>
                 ) : (
                   <>
-                    <ShoppingBag size={16} /> Add to Bag (₹{(product.price * quantity).toLocaleString('en-IN')})
+                    <ShoppingBag size={15} /> Add · ₹{(product.price * quantity).toLocaleString('en-IN')}
                   </>
                 )}
               </button>
 
-              <button
-                onClick={handleWishlist}
-                className="btn btn-secondary"
-                title="Save to Wishlist"
-              >
+              <button onClick={handleWishlist} className="btn btn-secondary" title="Wishlist" aria-label="Wishlist">
                 <Heart
-                  size={18}
-                  fill={inWishlist ? '#ec4899' : 'none'}
-                  stroke={inWishlist ? '#ec4899' : 'currentColor'}
+                  size={16}
+                  fill={inWishlist ? 'var(--accent-signal)' : 'none'}
+                  stroke={inWishlist ? 'var(--accent-signal)' : 'currentColor'}
                 />
               </button>
             </div>
@@ -237,13 +245,13 @@ const QuickViewModal = ({ product, onClose }) => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.85rem',
-                color: 'var(--accent-primary)',
-                marginTop: '16px',
+                fontSize: '0.84rem',
+                color: 'var(--accent-cyan)',
+                marginTop: '14px',
                 fontWeight: 600
               }}
             >
-              Open Complete Technical Specs Page <ArrowRight size={14} />
+              View full specifications <ArrowRight size={14} />
             </Link>
           </div>
         </div>

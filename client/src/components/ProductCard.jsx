@@ -5,6 +5,7 @@ import Rating from './Rating';
 import { useCart } from '../context/CartContext';
 import { useNotification } from '../context/NotificationContext';
 import { useCompare } from '../context/CompareContext';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
 import QuickViewModal from './QuickViewModal';
 
 const ProductCard = ({ product }) => {
@@ -26,7 +27,7 @@ const ProductCard = ({ product }) => {
     e.stopPropagation();
     addToCart(product, 1);
     setAdded(true);
-    showToast('Added to Cart! 🛒', `${product.name} is now in your bag`, 'success');
+    showToast('Added to bag', `${product.name} is in your shopping bag`, 'success');
     setTimeout(() => setAdded(false), 1400);
   };
 
@@ -35,9 +36,9 @@ const ProductCard = ({ product }) => {
     e.stopPropagation();
     toggleWishlist(product);
     if (!inWishlist) {
-      showToast('Saved to Wishlist! ❤️', `${product.name} saved for later`, 'success');
+      showToast('Saved to wishlist', `${product.name} saved for later`, 'success');
     } else {
-      showToast('Removed from Wishlist', `${product.name} removed`, 'info');
+      showToast('Removed from wishlist', `${product.name} removed`, 'info');
     }
   };
 
@@ -53,10 +54,15 @@ const ProductCard = ({ product }) => {
     setShowQuickView(true);
   };
 
+  const stockLabel =
+    product.stock <= 0 ? 'OUT OF STOCK' : product.stock <= 5 ? `LOW STOCK · ${product.stock}` : 'IN STOCK';
+  const stockColor =
+    product.stock <= 0 ? '#f87171' : product.stock <= 5 ? '#fbbf24' : '#34d399';
+
   return (
     <>
       <div
-        className="glass-card"
+        className="surface-card surface-card-interactive"
         style={{
           overflow: 'hidden',
           display: 'flex',
@@ -64,7 +70,7 @@ const ProductCard = ({ product }) => {
           position: 'relative'
         }}
       >
-        {/* Top badges & Floating Actions */}
+        {/* Top Tag & Floating Utility Dock */}
         <div
           style={{
             position: 'absolute',
@@ -74,151 +80,259 @@ const ProductCard = ({ product }) => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            zIndex: 2
+            zIndex: 2,
+            pointerEvents: 'none'
           }}
         >
-          {discountPercent ? (
-            <span className="badge badge-primary">-{discountPercent}% OFF</span>
-          ) : (
-            <span className="badge" style={{ background: 'rgba(255,255,255,0.1)', color: '#fff' }}>
-              {product.category}
-            </span>
-          )}
+          <div style={{ pointerEvents: 'auto' }}>
+            {discountPercent ? (
+              <span
+                className="mono"
+                style={{
+                  display: 'inline-block',
+                  padding: '3px 8px',
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  background: 'var(--accent-signal)',
+                  color: '#fff',
+                  borderRadius: 'var(--radius-xs)',
+                  boxShadow: '0 2px 10px rgba(255, 92, 40, 0.35)'
+                }}
+              >
+                -{discountPercent}%
+              </span>
+            ) : (
+              <span
+                className="mono"
+                style={{
+                  display: 'inline-block',
+                  padding: '3px 8px',
+                  fontSize: '0.66rem',
+                  fontWeight: 600,
+                  background: 'rgba(9, 10, 14, 0.78)',
+                  backdropFilter: 'blur(6px)',
+                  color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
+                  borderRadius: 'var(--radius-xs)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em'
+                }}
+              >
+                {product.category}
+              </span>
+            )}
+          </div>
 
-          <div style={{ display: 'flex', gap: '6px' }}>
-            {/* Quick View Button */}
+          <div style={{ display: 'flex', gap: '6px', pointerEvents: 'auto' }}>
             <button
               onClick={handleQuickViewOpen}
               style={{
-                background: 'rgba(15, 23, 42, 0.75)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                borderRadius: '50%',
-                width: '32px',
-                height: '32px',
+                background: 'rgba(9, 10, 14, 0.8)',
+                backdropFilter: 'blur(6px)',
+                border: '1px solid var(--border-strong)',
+                borderRadius: 'var(--radius-xs)',
+                width: '30px',
+                height: '30px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: 'pointer',
-                backdropFilter: 'blur(8px)',
-                color: '#e2e8f0',
-                transition: 'all 0.2s ease'
+                color: 'var(--text-primary)'
               }}
               title="Quick View"
+              aria-label="Quick View"
             >
-              <Eye size={15} />
+              <Eye size={14} />
             </button>
 
-            {/* Compare Button */}
             <button
               onClick={handleCompare}
               style={{
-                background: compared ? 'rgba(99, 102, 241, 0.35)' : 'rgba(15, 23, 42, 0.75)',
-                border: compared ? '1px solid var(--accent-primary)' : '1px solid rgba(255, 255, 255, 0.15)',
-                borderRadius: '50%',
-                width: '32px',
-                height: '32px',
+                background: compared ? 'var(--accent-cyan)' : 'rgba(9, 10, 14, 0.8)',
+                backdropFilter: 'blur(6px)',
+                border: compared ? '1px solid var(--accent-cyan)' : '1px solid var(--border-strong)',
+                borderRadius: 'var(--radius-xs)',
+                width: '30px',
+                height: '30px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: 'pointer',
-                backdropFilter: 'blur(8px)',
-                color: compared ? 'var(--accent-primary)' : '#e2e8f0',
-                transition: 'all 0.2s ease'
+                color: compared ? 'var(--text-inverse)' : 'var(--text-primary)'
               }}
-              title={compared ? 'In comparison dock' : 'Add to compare'}
+              title={compared ? 'Added to comparison' : 'Compare specs'}
+              aria-label="Compare product"
             >
-              <Scale size={15} />
+              <Scale size={14} />
             </button>
 
-            {/* Wishlist Button */}
             <button
               onClick={handleWishlist}
               style={{
-                background: inWishlist ? 'rgba(236, 72, 153, 0.25)' : 'rgba(15, 23, 42, 0.75)',
-                border: inWishlist ? '1px solid #ec4899' : '1px solid rgba(255, 255, 255, 0.15)',
-                borderRadius: '50%',
-                width: '32px',
-                height: '32px',
+                background: 'rgba(9, 10, 14, 0.8)',
+                backdropFilter: 'blur(6px)',
+                border: inWishlist ? '1px solid var(--accent-signal)' : '1px solid var(--border-strong)',
+                borderRadius: 'var(--radius-xs)',
+                width: '30px',
+                height: '30px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: 'pointer',
-                backdropFilter: 'blur(8px)',
-                transition: 'all 0.2s ease'
+                color: inWishlist ? 'var(--accent-signal)' : 'var(--text-primary)'
               }}
-              title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+              title={inWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
+              aria-label="Wishlist"
             >
               <Heart
-                size={16}
-                fill={inWishlist ? '#ec4899' : 'none'}
-                stroke={inWishlist ? '#ec4899' : '#fff'}
+                size={14}
+                fill={inWishlist ? 'var(--accent-signal)' : 'none'}
+                stroke={inWishlist ? 'var(--accent-signal)' : 'currentColor'}
               />
             </button>
           </div>
         </div>
 
-        {/* Image container */}
+        {/* Product Image Stage with Studio Vignette */}
         <Link to={`/product/${product._id}`} style={{ display: 'block', overflow: 'hidden' }}>
           <div
+            className="studio-vignette"
             style={{
               width: '100%',
-              height: '240px',
-              background: '#0d131f',
+              height: '232px',
+              backgroundColor: 'var(--bg-secondary)',
               position: 'relative',
-              overflow: 'hidden'
+              overflow: 'hidden',
+              borderBottom: '1px solid var(--border-subtle)'
             }}
           >
             <img
-              src={product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e'}
+              src={product.images?.[0] || HARDWARE_FALLBACK_IMAGE}
               alt={product.name}
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth === 0) {
+                  e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                }
+              }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+              }}
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                transition: 'transform 0.4s ease'
+                transition: 'transform 0.35s ease',
+                opacity: 0.94
               }}
-              onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
+              onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
               onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(9,10,14,0.18) 0%, transparent 40%, rgba(9,10,14,0.55) 100%)',
+                pointerEvents: 'none'
+              }}
             />
           </div>
         </Link>
 
-        {/* Card Body */}
-        <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        {/* Card Content */}
+        <div style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '6px',
+              gap: '8px'
+            }}
+          >
+            <span
+              className="mono"
+              style={{
+                fontSize: '0.7rem',
+                color: 'var(--accent-cyan)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.07em',
+                fontWeight: 600
+              }}
+            >
               {product.brand || 'Nexus'}
             </span>
-            <Rating value={product.rating} text={`(${product.numReviews})`} size={14} />
+            <Rating value={product.rating} text={`(${product.numReviews})`} size={12} />
           </div>
 
           <Link to={`/product/${product._id}`}>
             <h3
               style={{
-                fontSize: '1.05rem',
-                fontWeight: 700,
+                fontSize: '0.98rem',
+                fontWeight: 600,
                 color: 'var(--text-primary)',
-                lineHeight: 1.4,
+                lineHeight: 1.38,
                 marginBottom: '10px',
                 display: '-webkit-box',
                 WebkitLineClamp: 2,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
-                minHeight: '2.8em'
+                minHeight: '2.76em'
               }}
             >
               {product.name}
             </h3>
           </Link>
 
-          {/* Pricing & CTA */}
-          <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div
+            className="mono"
+            style={{
+              fontSize: '0.68rem',
+              color: stockColor,
+              letterSpacing: '0.06em',
+              marginBottom: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <span
+              style={{
+                width: '5px',
+                height: '5px',
+                borderRadius: '50%',
+                background: stockColor,
+                display: 'inline-block'
+              }}
+            />
+            {stockLabel}
+          </div>
+
+          {/* Price & Add CTA */}
+          <div
+            style={{
+              marginTop: 'auto',
+              paddingTop: '12px',
+              borderTop: '1px solid var(--border-subtle)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
             <div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc' }}>
+              <div
+                className="mono"
+                style={{ fontSize: '1.12rem', fontWeight: 700, color: 'var(--text-primary)' }}
+              >
                 ₹{product.price.toLocaleString('en-IN')}
               </div>
               {product.originalPrice > product.price && (
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
+                <div
+                  className="mono"
+                  style={{
+                    fontSize: '0.74rem',
+                    color: 'var(--text-muted)',
+                    textDecoration: 'line-through'
+                  }}
+                >
                   ₹{product.originalPrice.toLocaleString('en-IN')}
                 </div>
               )}
@@ -227,18 +341,17 @@ const ProductCard = ({ product }) => {
             <button
               onClick={handleAddToCart}
               className={`btn btn-sm ${added ? 'btn-success' : 'btn-primary'}`}
-              style={{ borderRadius: 'var(--radius-sm)' }}
               disabled={product.stock <= 0}
             >
               {added ? (
                 <>
-                  <Check size={16} /> Added
+                  <Check size={14} /> Added
                 </>
               ) : product.stock <= 0 ? (
                 'Sold Out'
               ) : (
                 <>
-                  <ShoppingBag size={16} /> Add
+                  <ShoppingBag size={14} /> Add
                 </>
               )}
             </button>
@@ -246,10 +359,7 @@ const ProductCard = ({ product }) => {
         </div>
       </div>
 
-      {/* Quick View Modal */}
-      {showQuickView && (
-        <QuickViewModal product={product} onClose={() => setShowQuickView(false)} />
-      )}
+      {showQuickView && <QuickViewModal product={product} onClose={() => setShowQuickView(false)} />}
     </>
   );
 };

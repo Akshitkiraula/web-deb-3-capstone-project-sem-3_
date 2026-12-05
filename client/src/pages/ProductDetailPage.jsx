@@ -1,8 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
-  Heart, ShoppingBag, ShieldCheck, Truck, RotateCcw, Check, Star,
-  ArrowLeft, MapPin, Zap, Flame, Clock, Award, CheckCircle2, Scale
+  Heart,
+  ShoppingBag,
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  Check,
+  Star,
+  ArrowLeft,
+  MapPin,
+  Clock,
+  Award,
+  CheckCircle2,
+  Scale,
+  PackageCheck
 } from 'lucide-react';
 import api from '../services/api';
 import Rating from '../components/Rating';
@@ -11,6 +23,13 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../context/NotificationContext';
 import { useCompare } from '../context/CompareContext';
+import { HARDWARE_FALLBACK_IMAGE } from '../utils/imageFallback';
+
+const getEstimatedDeliveryDate = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 2);
+  return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+};
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -26,19 +45,15 @@ const ProductDetailPage = () => {
   const [added, setAdded] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // Pincode Delivery Estimator
   const [pincode, setPincode] = useState('110001');
   const [pincodeResult, setPincodeResult] = useState({
     checked: true,
     city: 'New Delhi / NCR',
-    date: 'Wednesday, 3 Dec',
+    date: getEstimatedDeliveryDate(),
     cod: true
   });
 
-  // Recently Viewed Items
   const [recentlyViewed, setRecentlyViewed] = useState([]);
-
-  // Review Form state
   const [ratingInput, setRatingInput] = useState(5);
   const [commentInput, setCommentInput] = useState('');
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
@@ -51,10 +66,9 @@ const ProductDetailPage = () => {
         const res = await api.get(`/products/${id}`);
         const loadedProd = res.data.data;
         setProduct(loadedProd);
-        setSelectedImage(loadedProd.images?.[0] || '');
+        setSelectedImage(loadedProd.images?.[0] || HARDWARE_FALLBACK_IMAGE);
         setRelated(res.data.related || []);
 
-        // Save and track recently viewed
         try {
           const viewed = JSON.parse(localStorage.getItem('nexus_recently_viewed') || '[]');
           const filtered = viewed.filter((p) => p._id !== loadedProd._id);
@@ -78,7 +92,7 @@ const ProductDetailPage = () => {
     if (!product) return;
     addToCart(product, quantity);
     setAdded(true);
-    showToast('Added to Cart! 🛒', `${quantity}x ${product.name} added to your bag`, 'success');
+    showToast('Added to bag', `${quantity}× ${product.name} added to your shopping bag`, 'success');
     setTimeout(() => setAdded(false), 1600);
   };
 
@@ -86,23 +100,23 @@ const ProductDetailPage = () => {
     if (!product) return;
     toggleWishlist(product);
     if (!inWishlist) {
-      showToast('Saved to Wishlist! ❤️', `${product.name} saved for later`, 'success');
+      showToast('Saved to wishlist', `${product.name} saved for later`, 'success');
     } else {
-      showToast('Removed from Wishlist', `${product.name} removed`, 'info');
+      showToast('Removed from wishlist', `${product.name} removed`, 'info');
     }
   };
 
   const handleCheckPincode = (e) => {
     if (e) e.preventDefault();
     if (!pincode || pincode.length !== 6) {
-      showToast('Invalid Pincode', 'Please enter a valid 6-digit Indian PIN code', 'error');
+      showToast('Invalid PIN code', 'Please enter a valid 6-digit Indian PIN code', 'error');
       return;
     }
     const prefix = pincode.slice(0, 2);
     const cities = {
       '11': 'New Delhi / NCR',
-      '12': 'Gurugram / Haryana',
-      '20': 'Noida / Greater Noida',
+      '12': 'Gurugram, Haryana',
+      '20': 'Noida, Uttar Pradesh',
       '40': 'Mumbai, Maharashtra',
       '56': 'Bengaluru, Karnataka',
       '50': 'Hyderabad, Telangana',
@@ -112,20 +126,20 @@ const ProductDetailPage = () => {
       '30': 'Jaipur, Rajasthan',
       '16': 'Chandigarh Tricity'
     };
-    const city = cities[prefix] || `Pincode ${pincode} Region`;
+    const city = cities[prefix] || `PIN ${pincode} Service Area`;
     setPincodeResult({
       checked: true,
       city,
-      date: 'Thursday, 4 Dec',
+      date: getEstimatedDeliveryDate(),
       cod: true
     });
-    showToast('Pincode Verified! 🚚', `Express delivery available to ${city}`, 'success');
+    showToast('Delivery available', `Express air shipping confirmed for ${city}`, 'success');
   };
 
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!user) {
-      setReviewMessage({ text: 'Please sign in to submit a verified product review.', type: 'error' });
+      setReviewMessage({ text: 'Please sign in to submit a product review.', type: 'error' });
       return;
     }
     if (!commentInput.trim()) {
@@ -148,7 +162,7 @@ const ProductDetailPage = () => {
         )
       }));
       setCommentInput('');
-      setReviewMessage({ text: 'Thank you! Your review has been published.', type: 'success' });
+      setReviewMessage({ text: 'Your review has been published.', type: 'success' });
     } catch (err) {
       const msg = err.response?.data?.message || 'Failed to submit review.';
       setReviewMessage({ text: msg, type: 'error' });
@@ -159,19 +173,29 @@ const ProductDetailPage = () => {
 
   if (loading) {
     return (
-      <div className="container" style={{ padding: '80px 20px', textAlign: 'center', color: 'var(--text-muted)' }}>
-        Loading product specifications...
+      <div className="container" style={{ padding: '48px 24px' }}>
+        <div className="surface-card product-detail-grid" style={{ padding: '32px' }}>
+          <div className="skeleton product-gallery-stage" />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div className="skeleton" style={{ height: '18px', width: '40%' }} />
+            <div className="skeleton" style={{ height: '38px', width: '80%' }} />
+            <div className="skeleton" style={{ height: '24px', width: '35%' }} />
+            <div className="skeleton" style={{ height: '120px', width: '100%' }} />
+          </div>
+        </div>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="container" style={{ padding: '80px 20px', textAlign: 'center' }}>
-        <h2>Product Not Found</h2>
-        <Link to="/shop" className="btn btn-primary" style={{ marginTop: '20px' }}>
-          Back to Catalog
-        </Link>
+      <div className="container" style={{ padding: '80px 24px', textAlign: 'center' }}>
+        <div className="surface-card" style={{ maxWidth: '460px', margin: '0 auto', padding: '48px 28px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Product Not Found</h2>
+          <Link to="/shop" className="btn btn-primary" style={{ marginTop: '20px' }}>
+            Back to Catalog
+          </Link>
+        </div>
       </div>
     );
   }
@@ -183,190 +207,343 @@ const ProductDetailPage = () => {
       : null;
 
   return (
-    <div className="container animate-fade-in" style={{ padding: '40px 24px' }}>
-      <Link
-        to="/shop"
+    <div className="container animate-fade-in" style={{ padding: '32px 24px 64px' }}>
+      {/* Breadcrumb */}
+      <div
         style={{
-          display: 'inline-flex',
+          display: 'flex',
           alignItems: 'center',
-          gap: '6px',
-          color: 'var(--text-secondary)',
-          fontSize: '0.9rem',
-          marginBottom: '28px'
+          flexWrap: 'wrap',
+          gap: '8px',
+          fontSize: '0.84rem',
+          color: 'var(--text-muted)',
+          marginBottom: '24px'
         }}
       >
-        <ArrowLeft size={16} /> Back to Catalog
-      </Link>
+        <Link
+          to="/shop"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            color: 'var(--text-primary)',
+            fontWeight: 600
+          }}
+        >
+          <ArrowLeft size={15} color="var(--accent-signal)" /> Catalog
+        </Link>
+        <span>/</span>
+        <Link to={`/shop?category=${encodeURIComponent(product.category)}`} style={{ color: 'var(--text-secondary)' }}>
+          {product.category}
+        </Link>
+        <span>/</span>
+        <span style={{ color: 'var(--accent-cyan)', fontWeight: 500 }}>{product.name}</span>
+      </div>
 
-      {/* Main Product Showcase */}
+      {/* Main Showcase */}
       <div
-        className="glass-card"
+        className="surface-card product-detail-grid"
         style={{
-          padding: '40px',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-          gap: '48px',
-          marginBottom: '50px'
+          padding: '28px',
+          marginBottom: '40px'
         }}
       >
         {/* Gallery */}
         <div>
           <div
+            className="product-gallery-stage studio-vignette"
             style={{
-              width: '100%',
-              height: '420px',
-              borderRadius: 'var(--radius-md)',
+              borderRadius: 'var(--radius-sm)',
               overflow: 'hidden',
-              background: '#0d131f',
+              backgroundColor: 'var(--bg-secondary)',
               border: '1px solid var(--border-subtle)',
-              marginBottom: '16px'
+              marginBottom: '12px'
             }}
           >
             <img
-              src={selectedImage}
+              src={selectedImage || HARDWARE_FALLBACK_IMAGE}
               alt={product.name}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+              }}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
 
           {product.images && product.images.length > 1 && (
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               {product.images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(img)}
                   style={{
-                    width: '74px',
-                    height: '74px',
+                    width: '72px',
+                    height: '72px',
                     borderRadius: 'var(--radius-sm)',
                     overflow: 'hidden',
-                    border: selectedImage === img ? '2px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                    border:
+                      selectedImage === img
+                        ? '2px solid var(--accent-signal)'
+                        : '1px solid var(--border-subtle)',
                     padding: 0,
-                    background: '#0d131f',
-                    cursor: 'pointer'
+                    background: 'var(--bg-secondary)'
                   }}
                 >
-                  <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img
+                    src={img}
+                    alt=""
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = HARDWARE_FALLBACK_IMAGE;
+                    }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        {/* Product Details Info */}
+        {/* Details Column */}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.85rem', color: '#a5b4fc', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.08em' }}>
-              {product.category}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+              marginBottom: '10px'
+            }}
+          >
+            <span
+              className="mono"
+              style={{
+                fontSize: '0.74rem',
+                color: 'var(--accent-cyan)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.07em',
+                fontWeight: 600
+              }}
+            >
+              {product.brand || 'Nexus'} · {product.category}
             </span>
             <span className={`badge ${product.stock > 0 ? 'badge-success' : 'badge-danger'}`}>
-              {product.stock > 0 ? `In Stock (${product.stock} units)` : 'Out of Stock'}
+              {product.stock > 0 ? `In Stock (${product.stock})` : 'Out of Stock'}
             </span>
           </div>
 
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1.25, marginBottom: '14px' }}>
+          <h1
+            style={{
+              fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)',
+              fontWeight: 700,
+              lineHeight: 1.15,
+              letterSpacing: '-0.025em',
+              marginBottom: '12px'
+            }}
+          >
             {product.name}
           </h1>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-            <Rating value={product.rating} text={`${product.rating} / 5`} size={18} />
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>•</span>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              {product.numReviews} customer reviews
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+            <Rating value={product.rating} text={`${product.rating} / 5`} size={16} />
+            <span style={{ color: 'var(--border-strong)' }}>|</span>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
+              {product.numReviews} customer {product.numReviews === 1 ? 'review' : 'reviews'}
             </span>
           </div>
 
           {/* Pricing */}
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginBottom: '24px' }}>
-            <span style={{ fontSize: '2.2rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              flexWrap: 'wrap',
+              gap: '14px',
+              marginBottom: '18px',
+              paddingBottom: '18px',
+              borderBottom: '1px solid var(--border-subtle)'
+            }}
+          >
+            <span className="mono" style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               ₹{product.price.toLocaleString('en-IN')}
             </span>
             {discountPercent && (
               <>
-                <span style={{ fontSize: '1.2rem', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
+                <span
+                  className="mono"
+                  style={{
+                    fontSize: '1.08rem',
+                    color: 'var(--text-muted)',
+                    textDecoration: 'line-through'
+                  }}
+                >
                   ₹{product.originalPrice.toLocaleString('en-IN')}
                 </span>
-                <span className="badge badge-primary">Save {discountPercent}%</span>
+                <span className="badge badge-signal">Save {discountPercent}%</span>
               </>
             )}
           </div>
 
-          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '28px', fontSize: '1rem' }}>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '22px', fontSize: '0.96rem' }}>
             {product.description}
           </p>
 
-          {/* Specs Table */}
+          {/* Technical Specifications */}
           {product.specs && product.specs.length > 0 && (
-            <div style={{ marginBottom: '28px', background: 'rgba(0,0,0,0.2)', borderRadius: 'var(--radius-sm)', padding: '16px' }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>
-                Key Technical Specifications
+            <div
+              style={{
+                marginBottom: '22px',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '16px'
+              }}
+            >
+              <div
+                className="mono"
+                style={{
+                  fontSize: '0.7rem',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-cyan)',
+                  letterSpacing: '0.07em',
+                  marginBottom: '12px'
+                }}
+              >
+                Technical Specifications
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))', gap: '12px' }}>
                 {product.specs.map((spec, i) => (
-                  <div key={i} style={{ fontSize: '0.85rem' }}>
-                    <div style={{ color: 'var(--text-muted)' }}>{spec.key}</div>
-                    <div style={{ fontWeight: 600, color: '#f8fafc' }}>{spec.value}</div>
+                  <div key={i} style={{ fontSize: '0.84rem' }}>
+                    <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>{spec.key}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
+                      {spec.value}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Live Social Urgency Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', marginBottom: '20px', color: '#fca5a5', fontSize: '0.85rem' }}>
-            <Flame size={18} color="#ef4444" />
-            <span><strong>High Demand:</strong> 24 tech enthusiasts viewing this item right now • Only <strong>{product.stock} units</strong> remaining in fulfillment hub!</span>
-          </div>
-
-          {/* Delivery & Pincode Checker */}
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '16px', marginBottom: '24px' }}>
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-              <MapPin size={16} color="var(--accent-primary)" /> Check Delivery Estimates & COD Availability
+          {/* Genuine Stock Status Notice */}
+          {product.stock > 0 && product.stock <= 5 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 14px',
+                background: 'var(--accent-warning-soft)',
+                border: '1px solid rgba(245, 158, 11, 0.35)',
+                borderRadius: 'var(--radius-sm)',
+                marginBottom: '18px',
+                color: '#fbbf24',
+                fontSize: '0.84rem',
+                fontWeight: 500
+              }}
+            >
+              <PackageCheck size={16} />
+              <span>
+                Low warehouse stock — only <strong>{product.stock} units</strong> remaining for immediate dispatch.
+              </span>
             </div>
-            <form onSubmit={handleCheckPincode} style={{ display: 'flex', gap: '8px' }}>
+          )}
+
+          {/* Pincode Delivery Checker */}
+          <div
+            style={{
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '16px',
+              marginBottom: '22px'
+            }}
+          >
+            <div
+              style={{
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                marginBottom: '10px'
+              }}
+            >
+              <MapPin size={15} color="var(--accent-signal)" /> Estimate Delivery
+            </div>
+            <form onSubmit={handleCheckPincode} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <input
                 type="text"
                 maxLength={6}
-                placeholder="Enter 6-digit Pincode"
+                placeholder="Enter 6-digit PIN code"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                className="form-input"
-                style={{ maxWidth: '220px', padding: '8px 12px', fontSize: '0.9rem' }}
+                className="form-input mono"
+                style={{ maxWidth: '200px', padding: '8px 12px', fontSize: '0.88rem' }}
               />
-              <button type="submit" className="btn btn-secondary btn-sm" style={{ padding: '8px 16px' }}>
+              <button type="submit" className="btn btn-secondary btn-sm">
                 Check
               </button>
             </form>
             {pincodeResult.checked && (
-              <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.85rem', color: '#cbd5e1' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#34d399', fontWeight: 600 }}>
-                  <CheckCircle2 size={16} /> Free Express Delivery by {pincodeResult.date} to {pincodeResult.city}
+              <div style={{ marginTop: '12px', fontSize: '0.84rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    color: '#34d399',
+                    fontWeight: 600
+                  }}
+                >
+                  <CheckCircle2 size={15} /> Estimated delivery by {pincodeResult.date} to {pincodeResult.city}
                 </div>
-                <div style={{ display: 'flex', gap: '16px', color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '2px' }}>
-                  <span>✓ Cash on Delivery Eligible</span>
-                  <span>✓ Blue Dart Air Courier</span>
-                  <span>✓ 7-Day Replacement</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', color: 'var(--text-muted)', fontSize: '0.78rem', marginTop: '5px' }}>
+                  <span>Cash on Delivery available</span>
+                  <span>· Blue Dart Air Express</span>
+                  <span>· 7-day replacement</span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Actions: Quantity + Add to Cart + Wishlist */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.06)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
+          {/* Quantity & Actions */}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '12px',
+              alignItems: 'center',
+              marginTop: 'auto',
+              paddingTop: '18px',
+              borderTop: '1px solid var(--border-subtle)'
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                background: 'var(--bg-secondary)',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-strong)'
+              }}
+            >
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                style={{ padding: '10px 16px', background: 'transparent', color: '#fff', fontSize: '1.2rem', cursor: 'pointer' }}
+                style={{ padding: '10px 14px', color: 'var(--text-primary)', fontSize: '1.1rem' }}
                 disabled={quantity <= 1}
               >
                 -
               </button>
-              <span style={{ padding: '0 12px', fontWeight: 700, minWidth: '36px', textAlign: 'center' }}>
+              <span className="mono" style={{ padding: '0 10px', fontWeight: 700, minWidth: '34px', textAlign: 'center' }}>
                 {quantity}
               </span>
               <button
-                onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                style={{ padding: '10px 16px', background: 'transparent', color: '#fff', fontSize: '1.2rem', cursor: 'pointer' }}
+                onClick={() => setQuantity((q) => Math.min(product.stock || 99, q + 1))}
+                style={{ padding: '10px 14px', color: 'var(--text-primary)', fontSize: '1.1rem' }}
                 disabled={quantity >= product.stock}
               >
                 +
@@ -376,16 +553,16 @@ const ProductDetailPage = () => {
             <button
               onClick={handleAddToCart}
               className={`btn btn-lg ${added ? 'btn-success' : 'btn-primary'}`}
-              style={{ flex: 1, minWidth: '180px' }}
+              style={{ flex: 1, minWidth: '190px' }}
               disabled={product.stock <= 0}
             >
               {added ? (
                 <>
-                  <Check size={20} /> Added to Cart!
+                  <Check size={18} /> Added to Bag
                 </>
               ) : (
                 <>
-                  <ShoppingBag size={20} /> Add to Cart (₹{(product.price * quantity).toLocaleString('en-IN')})
+                  <ShoppingBag size={18} /> Add to Bag · ₹{(product.price * quantity).toLocaleString('en-IN')}
                 </>
               )}
             </button>
@@ -393,75 +570,96 @@ const ProductDetailPage = () => {
             <button
               onClick={handleToggleWishlist}
               className="btn btn-secondary btn-lg"
-              title="Add to wishlist"
+              style={{ padding: '13px 16px' }}
+              title="Save to wishlist"
+              aria-label="Save to wishlist"
             >
               <Heart
-                size={20}
-                fill={inWishlist ? '#ec4899' : 'none'}
-                stroke={inWishlist ? '#ec4899' : 'currentColor'}
+                size={18}
+                fill={inWishlist ? 'var(--accent-signal)' : 'none'}
+                stroke={inWishlist ? 'var(--accent-signal)' : 'currentColor'}
               />
             </button>
 
             <button
               onClick={() => addToCompare(product)}
               className="btn btn-secondary btn-lg"
-              title={isInCompare(product._id) ? "In Comparison Dock" : "Compare Specs"}
               style={{
-                color: isInCompare(product._id) ? 'var(--accent-primary)' : 'currentColor',
-                border: isInCompare(product._id) ? '1px solid var(--accent-primary)' : undefined
+                padding: '13px 16px',
+                borderColor: isInCompare(product._id) ? 'var(--accent-cyan)' : undefined,
+                color: isInCompare(product._id) ? 'var(--accent-cyan)' : undefined
               }}
+              title={isInCompare(product._id) ? 'In comparison dock' : 'Compare specifications'}
+              aria-label="Compare specifications"
             >
-              <Scale size={20} />
+              <Scale size={18} />
             </button>
           </div>
 
-          {/* Buyer Trust Guarantees Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginTop: '24px', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)', fontSize: '0.85rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-              <Truck size={18} color="#818cf8" />
+          {/* Trust Guarantees */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap: '10px',
+              marginTop: '20px',
+              paddingTop: '18px',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '0.82rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)' }}>
+              <Truck size={16} color="var(--accent-cyan)" />
               <div>
-                <div style={{ fontWeight: 700, color: '#f8fafc' }}>Free Express Air Shipping</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Dispatched within 24 Hours</div>
+                <div style={{ fontWeight: 600 }}>24h Air Dispatch</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Insured Pan-India</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-              <ShieldCheck size={18} color="#34d399" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)' }}>
+              <ShieldCheck size={16} color="#34d399" />
               <div>
-                <div style={{ fontWeight: 700, color: '#f8fafc' }}>2-Year Nexus Warranty</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Direct brand replacement</div>
+                <div style={{ fontWeight: 600 }}>2-Year Warranty</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Brand replacement</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-              <RotateCcw size={18} color="#f59e0b" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)' }}>
+              <RotateCcw size={16} color="var(--accent-signal)" />
               <div>
-                <div style={{ fontWeight: 700, color: '#f8fafc' }}>7-Day Easy Returns</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Hassle-free doorstep pickup</div>
+                <div style={{ fontWeight: 600 }}>7-Day Returns</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Doorstep pickup</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px' }}>
-              <Award size={18} color="#ec4899" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)' }}>
+              <Award size={16} color="#fbbf24" />
               <div>
-                <div style={{ fontWeight: 700, color: '#f8fafc' }}>100% Authentic Hardware</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Factory sealed & tested</div>
+                <div style={{ fontWeight: 600 }}>Factory Sealed</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Authorized stock</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Reviews & Feedback Section */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', marginBottom: '60px' }}>
-        {/* Write a Review */}
-        <div className="glass-card" style={{ padding: '32px' }}>
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '8px' }}>Verified Customer Review</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '20px' }}>
-            Share your hardware experience with the student community.
+      {/* Reviews Section */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '28px',
+          marginBottom: '56px'
+        }}
+      >
+        {/* Review Form */}
+        <div className="surface-card" style={{ padding: '28px' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '6px' }}>Write a Review</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem', marginBottom: '18px' }}>
+            Share real-world notes on acoustics, thermals, or ergonomics.
           </p>
 
           {reviewMessage.text && (
             <div
               className={`badge ${reviewMessage.type === 'success' ? 'badge-success' : 'badge-danger'}`}
-              style={{ width: '100%', padding: '10px', marginBottom: '16px', borderRadius: '8px', textTransform: 'none' }}
+              style={{ width: '100%', padding: '10px 12px', marginBottom: '16px', textTransform: 'none' }}
             >
               {reviewMessage.text}
             </div>
@@ -470,31 +668,27 @@ const ProductDetailPage = () => {
           <form onSubmit={handleReviewSubmit}>
             <div className="form-group">
               <label className="form-label">Rating</label>
-              <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
+              <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     type="button"
                     key={star}
                     onClick={() => setRatingInput(star)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: star <= ratingInput ? '#f59e0b' : '#475569'
-                    }}
+                    style={{ color: star <= ratingInput ? '#F59E0B' : '#3a4056' }}
+                    aria-label={`Rate ${star} stars`}
                   >
-                    <Star size={24} fill={star <= ratingInput ? '#f59e0b' : 'none'} />
+                    <Star size={22} fill={star <= ratingInput ? '#F59E0B' : 'none'} />
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="form-group">
-              <label className="form-label">Your Review Feedback</label>
+              <label className="form-label">Your Review</label>
               <textarea
                 rows="4"
                 className="form-textarea"
-                placeholder="How was the build quality, battery, or acoustic clarity?..."
+                placeholder="How has it performed in daily use?"
                 value={commentInput}
                 onChange={(e) => setCommentInput(e.target.value)}
                 required
@@ -502,31 +696,39 @@ const ProductDetailPage = () => {
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={reviewSubmitting}>
-              {reviewSubmitting ? 'Publishing...' : 'Submit Review'}
+              {reviewSubmitting ? 'Publishing...' : 'Publish Review'}
             </button>
           </form>
         </div>
 
-        {/* Existing Reviews List */}
-        <div className="glass-card" style={{ padding: '32px' }}>
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '20px' }}>
-            Reviews ({product.reviews?.length || 0})
+        {/* Review List */}
+        <div className="surface-card" style={{ padding: '28px' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '18px' }}>
+            Customer Reviews ({product.reviews?.length || 0})
           </h3>
 
           {!product.reviews || product.reviews.length === 0 ? (
-            <div style={{ color: 'var(--text-muted)', padding: '20px 0' }}>
-              No reviews yet. Be the first to review this product!
+            <div style={{ color: 'var(--text-muted)', padding: '20px 0', fontSize: '0.9rem' }}>
+              No reviews yet. Be the first to review this model.
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxHeight: '380px', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: '360px', overflowY: 'auto' }}>
               {product.reviews.map((r, i) => (
-                <div key={i} style={{ padding: '14px', background: 'rgba(255,255,255,0.03)', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                <div
+                  key={i}
+                  style={{
+                    padding: '14px 16px',
+                    background: 'var(--bg-secondary)',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border-subtle)'
+                  }}
+                >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{r.name}</span>
+                    <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{r.name}</span>
                     <Rating value={r.rating} size={13} />
                   </div>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                    "{r.comment}"
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    {r.comment}
                   </p>
                 </div>
               ))}
@@ -537,11 +739,11 @@ const ProductDetailPage = () => {
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section style={{ marginTop: '40px' }}>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '24px' }}>
-            Related in {product.category}
+        <section style={{ marginTop: '36px' }}>
+          <h2 style={{ fontSize: '1.45rem', fontWeight: 700, marginBottom: '20px', letterSpacing: '-0.02em' }}>
+            More in {product.category}
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
             {related.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
@@ -549,11 +751,20 @@ const ProductDetailPage = () => {
         </section>
       )}
 
-      {/* Recently Viewed Products */}
+      {/* Recently Viewed */}
       {recentlyViewed.length > 0 && (
-        <section style={{ marginTop: '50px', paddingTop: '36px', borderTop: '1px solid var(--border-subtle)' }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Clock size={20} color="var(--accent-primary)" /> Recently Viewed By You
+        <section style={{ marginTop: '48px', paddingTop: '32px', borderTop: '1px solid var(--border-subtle)' }}>
+          <h2
+            style={{
+              fontSize: '1.3rem',
+              fontWeight: 700,
+              marginBottom: '20px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <Clock size={18} color="var(--accent-cyan)" /> Recently Viewed
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
             {recentlyViewed.map((p) => (
